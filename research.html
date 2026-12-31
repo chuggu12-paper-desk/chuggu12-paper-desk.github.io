@@ -19,7 +19,7 @@
     <div class="brand">
       <p class="dna-label kicker"><a href="index.html">Paper Desk</a> · sheet 2 of 5</p>
       <h1>Research &amp; tests</h1>
-      <p class="lede">How the desk tests a change to its rules before trusting it: choose the best version on one stretch of days, then judge it only on days it has never seen. 21 Aug – 13 Nov 2026, the 15-stock watchlist.</p>
+      <p class="lede">How the desk tests a change to its rules before trusting it: choose the best version on one stretch of days, then judge it on the days that follow. 21 Aug – 13 Nov 2026, the 15-stock watchlist.</p>
     </div>
     <table class="title-block">
       <caption class="visually-hidden">Drawing details</caption>
@@ -51,7 +51,7 @@
           <figure class="drawing">
             <svg viewBox="0 0 420 336" role="img" aria-labelledby="d3-title d3-desc">
               <title id="d3-title">Drawing 3: the walk-forward test</title>
-              <desc id="d3-desc">57 sessions from 21 Aug 2026 to 13 Nov 2026, split on 15 Oct 2026. The first 37 days choose between 15 versions of the rules. The next 20 days, kept unseen, judge the chosen version against the desk's rules. Then the desk decides.</desc>
+              <desc id="d3-desc">57 sessions from 21 Aug 2026 to 13 Nov 2026, split on 15 Oct 2026. The first 37 days choose between 15 versions of the rules. The next 20 days, not used for choosing, judge the chosen version against the desk's rules. Then the desk decides.</desc>
               <defs><marker id="dim3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head-accent" d="M0 1 L10 5 L0 9 z"/></marker><marker id="flow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head-ink" d="M0 0 L10 5 L0 10 z"/></marker></defs>
               <g class="dimension" aria-hidden="true">
                 <path class="ext" d="M24 34V96M265.5 34V96M396 34V96"/>
@@ -74,7 +74,7 @@
               </g>
               <rect class="box draw" pathLength="1" x="220" y="240" width="176" height="80" style="--d:4"/>
               <text class="t-main" x="308" y="276">DECIDE</text>
-              <text class="t-sub" x="308" y="302">KEEP DESK RULES</text>
+              <text class="t-sub" x="308" y="302">NO TRADING</text>
               <g class="callout" aria-hidden="true">
                 <path class="leader" d="M144.8 180V198M289.5 180V198M200 280H220"/>
                 <circle cx="144.8" cy="216" r="18"/><text x="144.8" y="216">1</text>
@@ -97,14 +97,14 @@
               <span class="num" aria-hidden="true">2</span>
               <div>
                 <h3>Judge</h3>
-                <p>Only the chosen version and the desk&#x27;s own rules then ran on the next 20 days (15 Oct – 13 Nov 2026), which were kept unseen while choosing.</p>
+                <p>Only the chosen version and the desk&#x27;s own rules were then judged on the next 20 days (15 Oct – 13 Nov 2026); the choice used only the first 37. But paper_style_15 itself was put together after its parts&#x27; results on all 57 days were known, so these days were not truly unseen for it; only weeks after 16 Nov can judge it (sheet 3).</p>
               </div>
             </li>
             <li>
               <span class="num" aria-hidden="true">3</span>
               <div>
                 <h3>Decide</h3>
-                <p>To replace the desk&#x27;s rules, the chosen version had to clear three bars on the unseen days: a profit, a paired gap above zero against the desk&#x27;s rules, and a deflated Sharpe ratio of at least 0.95. It cleared the first two, but its deflated Sharpe ratio was 0.55, so the desk kept its rules.</p>
+                <p>To replace the desk&#x27;s rules, the chosen version had to clear three bars on the later days: a profit, a 90% range for its daily gain over the desk&#x27;s rules that stays above zero, and a deflated Sharpe ratio of at least 0.95. It cleared the first two, but its deflated Sharpe ratio was 0.55. The desk&#x27;s own rules also lost ₹1,878.65 on the choosing days, so by its decision rule the desk trades neither.</p>
               </div>
             </li>
           </ol>
@@ -116,11 +116,11 @@
       <h2 id="res-h">What the test found</h2>
       <div class="verdict dna-on-accent">
         <p class="dna-label">Decision</p>
-        <p class="verdict-line">Keep the desk's rules.</p>
-        <p>paper_style_15 did better on the unseen days, but not by enough to rule out luck once 15 tried versions are allowed for.</p>
+        <p class="verdict-line">Neither version goes live.</p>
+        <p>paper_style_15 beat the desk&#x27;s rules on the later days, but its own Sharpe ratio was not high enough to rule out luck once 15 tried versions are allowed for (deflated Sharpe 0.55, bar 0.95). The desk&#x27;s own rules also lost ₹1,878.65 on the choosing days, so by its decision rule the desk trades neither. This test ran on 16 Nov 2026, before that day&#x27;s fixes to the desk&#x27;s test engine, and has not been re-run; the decision applies the desk&#x27;s current rule to it.</p>
       </div>
       <dl class="readings">
-        <div><dt>Chosen version, 20 unseen days</dt><dd><span class="gain">+₹1,412.49</span><small>20 trades, 55.0% won</small></dd></div>
+        <div><dt>Chosen version, the 20 later days</dt><dd><span class="gain">+₹1,412.49</span><small>20 trades, 55.0% won</small></dd></div>
         <div><dt>Desk&#x27;s rules, same days</dt><dd><span class="gain">+₹82.51</span><small>30 trades, 50.0% won</small></dd></div>
         <div><dt>Gap per day</dt><dd><span class="gain">+₹66.50</span><small>90% range +₹17.81 to +₹114.61</small></dd></div>
         <div><dt>Deflated Sharpe</dt><dd>0.55<small>the bar is 0.95</small></dd></div>
@@ -133,27 +133,27 @@
           <tr><th scope="col" class="dna-label">Version</th><th scope="col" class="dna-label n">Trades</th><th scope="col" class="dna-label n">Won</th><th scope="col" class="dna-label n">Net</th><th scope="col" class="dna-label n">Profit factor</th><th scope="col" class="dna-label n">Deflated Sharpe</th><th scope="col" class="dna-label">Eligible</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">The desk&#x27;s rules<span class="what">The desk&#x27;s rules: a break of the 15-minute opening range on at least 1.5 times the usual opening volume, with Nifty, VWAP and daily-trend filters; target twice the risk, stop moved to breakeven at one times the risk.</span></th><td class="n">47</td><td class="n">25.5%</td><td class="n"><span class="loss">−₹1,878.65</span></td><td class="n">0.32</td><td class="n">0.000</td><td>yes</td></tr>
+          <tr><th scope="row">The desk&#x27;s rules<span class="what">The desk&#x27;s rules: a break of the 15-minute opening range on at least 1.5 times the usual opening volume, with Nifty, VWAP and daily trend-and-momentum filters; target twice the risk, stop moved to breakeven at one times the risk.</span></th><td class="n">47</td><td class="n">25.5%</td><td class="n"><span class="loss">−₹1,878.65</span></td><td class="n">0.32</td><td class="n">0.000</td><td>yes</td></tr>
           <tr><th scope="row">no_theory_gate<span class="what">The desk&#x27;s rules without the daily trend-and-momentum gate.</span></th><td class="n">56</td><td class="n">23.2%</td><td class="n"><span class="loss">−₹2,281.91</span></td><td class="n">0.31</td><td class="n">0.000</td><td>yes</td></tr>
-          <tr><th scope="row">in_play_top3<span class="what">Only the 3 stocks with the busiest opening.</span></th><td class="n">36</td><td class="n">36.1%</td><td class="n"><span class="loss">−₹581.58</span></td><td class="n">0.64</td><td class="n">0.002</td><td>yes</td></tr>
+          <tr><th scope="row">in_play_top3<span class="what">Only the 3 stocks whose opening volume is highest against their own usual level.</span></th><td class="n">36</td><td class="n">36.1%</td><td class="n"><span class="loss">−₹581.58</span></td><td class="n">0.64</td><td class="n">0.002</td><td>yes</td></tr>
           <tr><th scope="row">rvol_2x<span class="what">Needs 2 times the usual opening volume instead of 1.5.</span></th><td class="n">27</td><td class="n">37.0%</td><td class="n"><span class="loss">−₹543.82</span></td><td class="n">0.59</td><td class="n">0.001</td><td>yes</td></tr>
           <tr><th scope="row">eod_exit<span class="what">No target and no breakeven stop: hold to the 15:10 square-off.</span></th><td class="n">41</td><td class="n">24.4%</td><td class="n"><span class="loss">−₹1,345.73</span></td><td class="n">0.53</td><td class="n">0.006</td><td>yes</td></tr>
           <tr><th scope="row">atr_trail<span class="what">A trailing stop based on the recent price range (ATR) instead of the target.</span></th><td class="n">46</td><td class="n">17.4%</td><td class="n"><span class="loss">−₹1,963.22</span></td><td class="n">0.28</td><td class="n">0.000</td><td>yes</td></tr>
           <tr><th scope="row">vwap_trail<span class="what">A trailing stop at VWAP instead of the target.</span></th><td class="n">44</td><td class="n">18.2%</td><td class="n"><span class="loss">−₹1,649.49</span></td><td class="n">0.35</td><td class="n">0.001</td><td>yes</td></tr>
-          <tr><th scope="row">first_candle_15<span class="what">Trade in the direction of the first 15 minutes, top 3 stocks only, hold to the close.</span></th><td class="n">23</td><td class="n">17.4%</td><td class="n"><span class="loss">−₹647.12</span></td><td class="n">0.59</td><td class="n">0.013</td><td>yes</td></tr>
-          <tr class="dim"><th scope="row">paper_orb5_sip<span class="what">The published &#x27;stocks in play&#x27; design: direction of the first 5 minutes, top 3 by opening volume, stop at 10% of the daily ATR, hold to the close, no other filters.</span></th><td class="n">1</td><td class="n">0.0%</td><td class="n"><span class="loss">−₹101.99</span></td><td class="n">0.00</td><td class="n">0.000</td><td>no, under 15 trades</td></tr>
+          <tr><th scope="row">first_candle_15<span class="what">Trade in the direction of the first 15 minutes, top 3 stocks only, hold to the 15:10 square-off.</span></th><td class="n">23</td><td class="n">17.4%</td><td class="n"><span class="loss">−₹647.12</span></td><td class="n">0.59</td><td class="n">0.013</td><td>yes</td></tr>
+          <tr class="dim"><th scope="row">paper_orb5_sip<span class="what">A small-account version of the published &#x27;stocks in play&#x27; design (the paper traded the top 20 with leverage): direction of the first 5 minutes, top 3 by opening volume against usual, stop at the desk&#x27;s minimum of 0.3% of price (10% of the daily ATR was always smaller), hold to the 15:10 square-off, no Nifty, VWAP or trend filters.</span></th><td class="n">1</td><td class="n">0.0%</td><td class="n"><span class="loss">−₹101.99</span></td><td class="n">0.00</td><td class="n">0.000</td><td>no, under 15 trades</td></tr>
           <tr><th scope="row">paper_orb10_sip<span class="what">The same published design with the first 10 minutes.</span></th><td class="n">46</td><td class="n">17.4%</td><td class="n"><span class="loss">−₹1,965.90</span></td><td class="n">0.33</td><td class="n">0.005</td><td>yes</td></tr>
           <tr><th scope="row">vix_regime_80<span class="what">No trading when India VIX is above the 80th percentile of its past year.</span></th><td class="n">47</td><td class="n">25.5%</td><td class="n"><span class="loss">−₹1,878.65</span></td><td class="n">0.32</td><td class="n">0.000</td><td>yes</td></tr>
           <tr class="dim"><th scope="row">noise_index_fund<span class="what">A different idea on its own: intraday momentum in a Nifty 50 index fund when it leaves its usual &#x27;noise&#x27; band.</span></th><td class="n">11</td><td class="n">36.4%</td><td class="n"><span class="loss">−₹208.56</span></td><td class="n">0.43</td><td class="n">0.001</td><td>no, under 15 trades</td></tr>
           <tr><th scope="row">orb_plus_noise<span class="what">The desk&#x27;s rules plus the index-fund momentum idea.</span></th><td class="n">53</td><td class="n">28.3%</td><td class="n"><span class="loss">−₹1,894.55</span></td><td class="n">0.34</td><td class="n">0.000</td><td>yes</td></tr>
           <tr><th scope="row">two_slots<span class="what">Each position capped at ₹10,000, so two trades can run at once.</span></th><td class="n">57</td><td class="n">33.3%</td><td class="n"><span class="loss">−₹750.54</span></td><td class="n">0.53</td><td class="n">0.000</td><td>yes</td></tr>
-          <tr class="hl"><th scope="row">paper_style_15 <span class="badge pick">chosen</span><span class="what">Only the 3 stocks with the busiest opening, held to the close (the &#x27;stocks in play&#x27; design at 15 minutes).</span></th><td class="n">33</td><td class="n">33.3%</td><td class="n"><span class="gain">+₹358.57</span></td><td class="n">1.19</td><td class="n">0.067</td><td>yes</td></tr>
+          <tr class="hl"><th scope="row">paper_style_15 <span class="badge pick">chosen</span><span class="what">The desk&#x27;s breakout rules on only the 3 stocks whose opening volume is highest against their usual, with no target and no breakeven stop: hold to the 15:10 square-off.</span></th><td class="n">33</td><td class="n">33.3%</td><td class="n"><span class="gain">+₹358.57</span></td><td class="n">1.19</td><td class="n">0.067</td><td>yes</td></tr>
         </tbody>
         </table>
       </div>
       <div class="table-wrap full" tabindex="0" role="region" aria-labelledby="tbl-2">
         <table class="data">
-        <caption id="tbl-2">Out-of-sample: the next 20 days (15 Oct – 13 Nov 2026), kept unseen.</caption>
+        <caption id="tbl-2">Out-of-sample: the next 20 days (15 Oct – 13 Nov 2026), not used for choosing.</caption>
         <thead>
           <tr><th scope="col" class="dna-label">Run</th><th scope="col" class="dna-label n">Trades</th><th scope="col" class="dna-label n">Won</th><th scope="col" class="dna-label n">Net</th><th scope="col" class="dna-label n">Profit factor</th><th scope="col" class="dna-label n">Worst dip</th><th scope="col" class="dna-label n">90% range, average day</th><th scope="col" class="dna-label n">t-stat</th><th scope="col" class="dna-label n">Deflated Sharpe</th></tr>
         </thead>
@@ -167,13 +167,13 @@
       <dl class="terms">
         <div><dt>Profit factor</dt><dd>Money made on winning trades divided by money lost on losing ones. Above 1 means a net profit.</dd></div>
         <div><dt>Deflated Sharpe</dt><dd>The chance that a version's Sharpe ratio is real once the number of versions tried is allowed for (Bailey and L&oacute;pez de Prado, 2014). The desk asks for at least 0.95.</dd></div>
-        <div><dt>Overfitting probability</dt><dd>How often the best version on the choosing days fell below the middle of the pack on the unseen days (Bailey, Borwein, L&oacute;pez de Prado and Zhu).</dd></div>
+        <div><dt>Overfitting probability</dt><dd>Across 70 ways of splitting 56 days into two halves, how often the version with the best daily Sharpe ratio on one half landed in the bottom half on the other. It uses every day, the later days included (Bailey, Borwein, L&oacute;pez de Prado and Zhu).</dd></div>
         <div><dt>90% range</dt><dd>A bootstrap range for the average day's net. A range that includes zero cannot be told apart from no edge.</dd></div>
       </dl>
       <ul class="caveats">
-        <li>Overfitting probability 0.04: the ranking on the first days mostly held up on the unseen days. With about 60 days this measure is noisy: pure noise can score anywhere from about 0.1 to 0.9.</li>
-        <li>Yahoo's 09:15 five-minute bar reports zero volume for NSE stocks, so the opening-volume filters really measure 09:20 to 09:30.</li>
-        <li>Small samples: 57 intraday days. The 724-session hourly test on sheet 1 is the larger sample, and there every version of the rules lost money after costs.</li>
+        <li>Overfitting probability 0.04 (3 of 70 splits): the version that led on one half of the days usually stayed in the top half on the other. It is low mostly because paper_style_15, put together after these days were seen, leads in both halves, so it is not independent evidence. With about 60 days this measure is noisy: pure noise can score anywhere from about 0.1 to 0.9.</li>
+        <li>Yahoo&#x27;s 09:15 five-minute bar shows zero volume on about 98% of stock-days, so the 15-minute volume filters really measure 09:20 to 09:30, the 10-minute version only 09:20 to 09:25, and the 5-minute version (1 trade) cannot really be tested.</li>
+        <li>Small samples: 57 intraday days. The 724-session hourly test of the 15-stock watchlist is the larger sample, and there every one of the 16 rule sets tried (10 of the 15 versions above among them) lost money after costs.</li>
       </ul>
     </section>
     <section class="notice wrap" aria-labelledby="notice-h">

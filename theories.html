@@ -19,7 +19,7 @@
     <div class="brand">
       <p class="dna-label kicker"><a href="index.html">Paper Desk</a> · sheet 5 of 5</p>
       <h1>Theory notes</h1>
-      <p class="lede">The 19 classic finance measures the desk computes for every stock it watches, each with an honest rating of how well the research supports it.</p>
+      <p class="lede">The 17 classic finance measures the desk computes for every stock it watches, plus 2 from its own trading record when it has traded a stock recently, each with an honest rating of how well the research supports it.</p>
     </div>
     <table class="title-block">
       <caption class="visually-hidden">Drawing details</caption>
@@ -87,7 +87,7 @@
 
     <section class="part wrap" aria-labelledby="all-h">
       <h2 id="all-h">The measures</h2>
-      <p class="measure">Most of these describe the past, such as risk and last year's return; they are not predictions. Only the best-evidenced family, trend and momentum, can stop a trade: the desk's theory gate allows no long trade when a stock's daily trend and momentum lean bearish, and no short when they lean bullish.</p>
+      <p class="measure">Most of these describe the past, such as risk and last year's return; they are not predictions. For risk and past-return measures, the rating says how dependable the measure is, not that it predicts returns. Only the best-evidenced family for predicting returns, trend and momentum, can stop a trade: the desk's theory gate allows no long trade when a stock's daily trend and momentum lean bearish, and no short when they lean bullish.</p>
       <div class="table-wrap full">
         <table class="data fit">
         <caption>Every measure the desk computes for a stock, grouped by family.</caption>
@@ -108,7 +108,7 @@
         </tbody>
         <tbody>
           <tr><th scope="rowgroup" colspan="2" class="dna-label fam">Trend &amp; momentum</th></tr>
-          <tr><th scope="row">Momentum (12-1 months)<br><span class="badge strong">strong</span></th><td class="wrap">Winners of the past year (skipping the last month) tend to keep winning for months, but crash sometimes. India: about +10.65%/yr premium since 1994 (IIMA), with -62% and -53% crashes.</td></tr>
+          <tr><th scope="row">Momentum (12-1 months)<br><span class="badge strong">strong</span></th><td class="wrap">Winners of the past year (skipping the last month) tend to keep winning for months, but crash sometimes. India: about +10.65%/yr premium since 1994 (IIMA), with −62% and −53% crashes.</td></tr>
           <tr><th scope="row">52-week-high proximity<br><span class="badge moderate">moderate</span></th><td class="wrap">Stocks near their 52-week high tend to keep doing better than those far below it.</td></tr>
           <tr><th scope="row">Trend: 200-day average<br><span class="badge moderate">moderate</span></th><td class="wrap">A long-term trend filter; trend-following has worked across many markets over a century (AQR). Good for direction and risk, not precise timing.</td></tr>
           <tr><th scope="row">Trend: 50-day average<br><span class="badge weak">weak</span></th><td class="wrap">A shorter trend line; noisier than the 200-day.</td></tr>
@@ -121,7 +121,7 @@
         </tbody>
         <tbody>
           <tr><th scope="rowgroup" colspan="2" class="dna-label fam">Risk</th></tr>
-          <tr><th scope="row">Volatility (last year) and EWMA forecast<br><span class="badge strong">strong</span></th><td class="wrap">Volatility clusters, so recent volatility is a good guide to near-term risk. The desk sizes stops from it.</td></tr>
+          <tr><th scope="row">Volatility (last year) and EWMA forecast<br><span class="badge strong">strong</span></th><td class="wrap">Volatility clusters, so recent volatility is a good guide to near-term risk. The desk sizes its stops from a related intraday measure (the ATR of recent 5-minute bars), not from this figure.</td></tr>
           <tr><th scope="row">Value at Risk (95%, 1 day)<br><span class="badge moderate">moderate</span></th><td class="wrap">On 1 day in 20 the loss was at least this large (historical). Fat tails mean worse days happen.</td></tr>
           <tr><th scope="row">Expected shortfall (CVaR 95%)<br><span class="badge moderate">moderate</span></th><td class="wrap">The average loss on those worst 1-in-20 days.</td></tr>
           <tr><th scope="row">Maximum drawdown (last year)<br><span class="badge strong">strong</span></th><td class="wrap">The worst peak-to-trough fall in the last year.</td></tr>
@@ -141,7 +141,7 @@
     <section class="notice wrap" aria-labelledby="notice-h">
       <div class="notice-box">
         <h2 id="notice-h">Not investment advice</h2>
-        <p class="measure">This is a personal research project. Every number on this page comes from a paper simulation on free market data, after estimated Indian charges. None of it is a recommendation to buy or sell anything, and past or simulated results do not predict future returns. Nothing here is advice from a SEBI-registered investment adviser or research analyst, and the desk publishes no stock picks or trade calls.</p>
+        <p class="measure">This is a personal research project. The figures on this page are cited research estimates or readings from free market data; they describe the past and are not forecasts. None of it is a recommendation to buy or sell anything, and past or simulated results do not predict future returns. Nothing here is advice from a SEBI-registered investment adviser or research analyst, and the desk publishes no stock picks or trade calls.</p>
       </div>
     </section>
   </main>
