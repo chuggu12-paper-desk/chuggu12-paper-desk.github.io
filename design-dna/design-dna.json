@@ -1,0 +1,313 @@
+{
+  "tool": "design-dna",
+  "version": 1,
+  "project": "Paper Desk",
+  "seed": "Paper Desk|2026-12-31T02:40:14.556Z",
+  "rebuild": {
+    "seed": "Paper Desk|2026-12-31T02:40:14.556Z",
+    "archetype": "blueprint",
+    "hue": 203.9,
+    "mode": "default"
+  },
+  "archetype": {
+    "id": "blueprint",
+    "name": "Technical blueprint",
+    "concept": "An engineering drawing: white lines on blueprint blue, dimension marks, crosshairs and condensed labels.",
+    "inspiration": "Architectural blueprints, engineering drawings, technical manuals"
+  },
+  "palette": {
+    "tokens": {
+      "bg": {
+        "hex": "#003778",
+        "oklch": "oklch(34.8% 0.123 256.9)"
+      },
+      "surface": {
+        "hex": "#114588",
+        "oklch": "oklch(39.8% 0.124 257.0)"
+      },
+      "ink": {
+        "hex": "#ebf7f9",
+        "oklch": "oklch(96.8% 0.013 208.8)"
+      },
+      "muted": {
+        "hex": "#88bdc2",
+        "oklch": "oklch(76.3% 0.056 203.4)"
+      },
+      "line": {
+        "hex": "#007881",
+        "oklch": "oklch(52.2% 0.089 204.0)"
+      },
+      "line-strong": {
+        "hex": "#539da4",
+        "oklch": "oklch(65.1% 0.074 203.5)"
+      },
+      "accent": {
+        "hex": "#47e4f2",
+        "oklch": "oklch(84.5% 0.128 203.8)"
+      },
+      "accent-text": {
+        "hex": "#47e4f2",
+        "oklch": "oklch(84.5% 0.128 203.8)"
+      },
+      "on-accent": {
+        "hex": "#0b0b0b",
+        "oklch": "oklch(15.0% 0.000 0.0)"
+      },
+      "accent-2": {
+        "hex": "#f2d07f",
+        "oklch": "oklch(86.9% 0.107 87.4)"
+      },
+      "on-accent-2": {
+        "hex": "#0b0b0b",
+        "oklch": "oklch(15.0% 0.000 0.0)"
+      },
+      "accent-3": {
+        "hex": "#ffb7d3",
+        "oklch": "oklch(85.4% 0.090 354.1)"
+      },
+      "on-accent-3": {
+        "hex": "#0b0b0b",
+        "oklch": "oklch(15.0% 0.000 0.0)"
+      },
+      "highlight": {
+        "hex": "#004349",
+        "oklch": "oklch(34.9% 0.060 204.9)"
+      }
+    },
+    "checks": [
+      {
+        "pair": "ink on bg",
+        "ratio": 10.56,
+        "min": 7,
+        "pass": true
+      },
+      {
+        "pair": "ink on surface",
+        "ratio": 8.6,
+        "min": 7,
+        "pass": true
+      },
+      {
+        "pair": "muted on bg",
+        "ratio": 5.55,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "muted on surface",
+        "ratio": 4.53,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "accent-text on bg",
+        "ratio": 7.5,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "accent-text on surface",
+        "ratio": 6.11,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "on-accent on accent",
+        "ratio": 12.79,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "on-accent-2 on accent-2",
+        "ratio": 13.21,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "on-accent-3 on accent-3",
+        "ratio": 12.15,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "ink on highlight",
+        "ratio": 10.11,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "line-strong on bg",
+        "ratio": 3.7,
+        "min": 3,
+        "pass": true
+      },
+      {
+        "pair": "line-strong on surface",
+        "ratio": 3.01,
+        "min": 3,
+        "pass": true
+      }
+    ],
+    "fills": [
+      {
+        "token": "accent",
+        "onPage": 7.5,
+        "onPanel": 6.11,
+        "meaningful": true
+      },
+      {
+        "token": "accent-2",
+        "onPage": 7.75,
+        "onPanel": 6.32,
+        "meaningful": true
+      },
+      {
+        "token": "accent-3",
+        "onPage": 7.13,
+        "onPanel": 5.81,
+        "meaningful": true
+      }
+    ],
+    "dark": true,
+    "accentHue": 203.9,
+    "notes": []
+  },
+  "accents": "support",
+  "type": {
+    "display": {
+      "family": "Barlow Condensed",
+      "id": "barlow-condensed",
+      "weight": 700,
+      "tracking": "0.04em",
+      "fallback": "system-ui, \"Segoe UI\", sans-serif",
+      "italic": true,
+      "wide": false
+    },
+    "body": {
+      "family": "Barlow",
+      "id": "barlow",
+      "weight": 400,
+      "strong": 700,
+      "fallback": "system-ui, \"Segoe UI\", sans-serif",
+      "italic": true
+    },
+    "mono": {
+      "family": "Space Mono",
+      "id": "space-mono",
+      "weight": 400,
+      "fallback": "ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+    },
+    "ratio": 1.378,
+    "labelCase": "uppercase",
+    "steps": {
+      "0": "1.000rem",
+      "1": "clamp(1.234rem, 1.186rem + 0.213vw, 1.378rem)",
+      "2": "clamp(1.524rem, 1.399rem + 0.556vw, 1.899rem)",
+      "3": "clamp(1.881rem, 1.635rem + 1.090vw, 2.617rem)",
+      "4": "clamp(2.321rem, 1.893rem + 1.903vw, 3.606rem)",
+      "5": "clamp(2.866rem, 2.164rem + 3.116vw, 4.969rem)",
+      "6": "clamp(3.500rem, 2.384rem + 4.958vw, 6.847rem)",
+      "-2": "0.527rem",
+      "-1": "0.726rem"
+    }
+  },
+  "fonts": [
+    {
+      "family": "Barlow Condensed",
+      "id": "barlow-condensed",
+      "weights": [
+        700
+      ],
+      "italics": [],
+      "npmVersion": "5.3.1",
+      "onGoogleFonts": true
+    },
+    {
+      "family": "Barlow",
+      "id": "barlow",
+      "weights": [
+        400,
+        700
+      ],
+      "italics": [
+        400
+      ],
+      "npmVersion": "5.3.1",
+      "onGoogleFonts": true
+    },
+    {
+      "family": "Space Mono",
+      "id": "space-mono",
+      "weights": [
+        400
+      ],
+      "italics": [],
+      "npmVersion": "5.3.1",
+      "onGoogleFonts": true
+    }
+  ],
+  "wantsItalic": false,
+  "labels": {
+    "transform": "uppercase",
+    "variant": "normal",
+    "tracking": "0.08em"
+  },
+  "shape": {
+    "radius": {
+      "sm": "0px",
+      "md": "0px",
+      "lg": "0px"
+    },
+    "border": "1px",
+    "shadow": {
+      "name": "none",
+      "value": "none"
+    }
+  },
+  "space": {
+    "density": 0.95,
+    "steps": [
+      "0.237rem",
+      "0.475rem",
+      "0.712rem",
+      "0.95rem",
+      "1.425rem",
+      "1.9rem",
+      "2.85rem",
+      "3.8rem",
+      "5.7rem",
+      "7.6rem"
+    ]
+  },
+  "layout": "spec sheet: numbered callouts around a central figure",
+  "texture": {
+    "name": "blueprint-grid",
+    "css": "background-image: linear-gradient(color-mix(in oklch, var(--dna-ink) 22%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--dna-ink) 22%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in oklch, var(--dna-ink) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--dna-ink) 9%, transparent) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;"
+  },
+  "motion": {
+    "name": "draw-on",
+    "ease": "cubic-bezier(0.45, 0, 0.55, 1)",
+    "fast": "180ms",
+    "base": "500ms",
+    "slow": "1200ms",
+    "entrance": "lines draw themselves (stroke-dashoffset)"
+  },
+  "signatures": [
+    "a title block table (DRAWN BY / DATE / SHEET 1 OF 4)",
+    "dimension lines with arrowheads and measurements",
+    "numbered callout circles"
+  ],
+  "libraries": [
+    "vivus",
+    "rough-notation",
+    "orbit"
+  ],
+  "icons": "tabler-icons",
+  "avoid": [
+    "photos",
+    "rounded shapes",
+    "warm colours"
+  ],
+  "notes": [],
+  "warnings": []
+}

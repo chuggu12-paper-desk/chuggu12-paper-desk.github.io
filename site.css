@@ -1,0 +1,112 @@
+/* Paper Desk: the site's own rules, on top of design-dna/tokens.css (Technical blueprint). */
+
+body { margin: 0; font-size: var(--dna-step-0); }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--dna-space-5); }
+.measure { max-width: 64ch; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.skip { position: absolute; left: var(--dna-space-4); top: calc(-1 * var(--dna-space-9)); z-index: 2; padding: var(--dna-space-2) var(--dna-space-4); background: var(--dna-accent); color: var(--dna-on-accent); }
+.skip:focus { top: var(--dna-space-4); }
+main:focus { outline: none; }
+
+/* ---- header: the title and the drawing's title block */
+.sheet-head {
+  display: grid; gap: var(--dna-space-6);
+  padding-block: var(--dna-space-8) var(--dna-space-6);
+  border-bottom: var(--dna-border) solid var(--dna-line);
+}
+.kicker { color: var(--dna-accent-text); margin: 0 0 var(--dna-space-3); }
+h1 { font-size: var(--dna-step-6); text-transform: uppercase; line-height: 0.92; margin: 0; }
+.lede { font-size: var(--dna-step-1); max-width: 46ch; margin: var(--dna-space-5) 0 0; }
+.title-block {
+  border-collapse: collapse; align-self: end; justify-self: start;
+  font-family: var(--dna-font-mono); font-size: var(--dna-step-m1);
+  border: 2px solid var(--dna-ink);
+}
+.title-block th, .title-block td { border: var(--dna-border) solid var(--dna-line-strong); padding: var(--dna-space-2) var(--dna-space-4); text-align: left; }
+.title-block th { color: var(--dna-muted); font-weight: var(--dna-weight-body); white-space: nowrap; }
+@media (min-width: 900px) {
+  .sheet-head { grid-template-columns: 1fr auto; align-items: end; }
+  .title-block { justify-self: end; }
+}
+
+/* ---- the drawing band: the one surface with the blueprint grid */
+.drawing-band { padding-block: var(--dna-space-8); border-bottom: var(--dna-border) solid var(--dna-line); }
+h2 { margin: 0 0 var(--dna-space-6); text-transform: uppercase; }
+.spec { display: grid; gap: var(--dna-space-7); }
+@media (min-width: 900px) {
+  .spec { grid-template-columns: minmax(18rem, 25rem) 1fr; align-items: start; }
+  .drawing { position: sticky; top: var(--dna-space-5); }
+}
+figure { margin: 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { color: var(--dna-muted); margin-top: var(--dna-space-3); }
+
+/* SVG parts, coloured only from the tokens */
+.box { fill: var(--dna-surface); stroke: var(--dna-ink); stroke-width: 2; }
+.reg path, .leader, .ext { fill: none; stroke: var(--dna-muted); stroke-width: 1.25; }
+.flow path { fill: none; stroke: var(--dna-ink); stroke-width: 2; }
+.head-ink { fill: var(--dna-ink); }
+.head-accent { fill: var(--dna-accent); }
+.dim { fill: none; stroke: var(--dna-accent); stroke-width: 1.5; }
+.t-main { fill: var(--dna-ink); font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: 27px; letter-spacing: var(--dna-tracking-display); text-anchor: middle; }
+.t-sub { fill: var(--dna-muted); font-family: var(--dna-font-mono); font-size: 14px; text-anchor: middle; }
+.t-dim { fill: var(--dna-accent-text); font-family: var(--dna-font-mono); font-size: 15px; text-anchor: middle; }
+.t-value { fill: var(--dna-accent-text); font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: 30px; text-anchor: middle; }
+.t-row { fill: var(--dna-muted); font-family: var(--dna-font-mono); font-size: 19px; }
+.callout circle { fill: var(--dna-accent); }
+.callout text { fill: var(--dna-on-accent); font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: 20px; text-anchor: middle; dominant-baseline: central; }
+.bar-edge { fill: var(--dna-accent); }
+.bar-cost { fill: var(--dna-accent-3); }
+
+/* Draw-on: lines draw themselves once. The token durations are 0 under reduced motion. */
+.draw {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: draw-on var(--dna-dur-slow) var(--dna-ease) forwards;
+  animation-delay: calc(var(--d, 0) * var(--dna-dur-fast));
+}
+@keyframes draw-on { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .draw { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ---- numbered notes beside the drawing */
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--dna-space-5); counter-reset: none; }
+.notes li { display: grid; grid-template-columns: auto 1fr; gap: var(--dna-space-4); align-items: start; padding-bottom: var(--dna-space-5); border-bottom: var(--dna-border) dashed var(--dna-line); }
+.notes li:last-child { border-bottom: 0; padding-bottom: 0; }
+.num {
+  display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 2px solid var(--dna-accent); color: var(--dna-accent-text);
+  font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: var(--dna-step-1);
+}
+.notes h3 { margin: 0 0 var(--dna-space-2); text-transform: uppercase; }
+.notes p { margin: 0; max-width: 52ch; }
+
+/* ---- findings */
+.findings { padding-block: var(--dna-space-8); }
+.verdict { padding: var(--dna-space-5) var(--dna-space-6); margin-bottom: var(--dna-space-6); max-width: 46rem; }
+.verdict p { margin: 0; }
+.verdict .verdict-line { font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: var(--dna-step-3); text-transform: uppercase; line-height: 1.05; margin-block: var(--dna-space-2) var(--dna-space-3); }
+.costs { margin-block: var(--dna-space-7); max-width: 46rem; padding: var(--dna-space-5); border: var(--dna-border) solid var(--dna-line-strong); background: var(--dna-surface); }
+.costs h3 { margin: 0 0 var(--dna-space-4); text-transform: uppercase; }
+.table-wrap { overflow-x: auto; max-width: 52rem; }
+.results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.results caption { text-align: left; color: var(--dna-muted); padding-bottom: var(--dna-space-3); }
+.results th, .results td { border-top: var(--dna-border) solid var(--dna-line-strong); padding: var(--dna-space-3) var(--dna-space-4) var(--dna-space-3) 0; text-align: left; vertical-align: top; }
+.results thead th { color: var(--dna-muted); font-weight: var(--dna-weight-body); border-top: 2px solid var(--dna-ink); }
+.results tbody th { font-weight: var(--dna-weight-body); max-width: 22rem; }
+.results td { font-family: var(--dna-font-mono); font-size: var(--dna-step-m1); white-space: nowrap; }
+.loss { color: var(--dna-accent-3); font-size: var(--dna-step-0); }
+.note { color: var(--dna-muted); }
+
+/* ---- notice: a revision note in the drawing's margin */
+.notice { padding-bottom: var(--dna-space-8); }
+.notice-box { border: 2px dashed var(--dna-accent-2); padding: var(--dna-space-5) var(--dna-space-6); max-width: 46rem; }
+.notice-box h2 { color: var(--dna-accent-2); font-size: var(--dna-step-2); margin-bottom: var(--dna-space-3); }
+.notice-box p { margin: 0; }
+
+/* ---- footer */
+.site-foot { border-top: var(--dna-border) solid var(--dna-line); padding-block: var(--dna-space-5) var(--dna-space-7); font-family: var(--dna-font-mono); font-size: var(--dna-step-m1); color: var(--dna-muted); }
+.site-foot p { margin: 0; }

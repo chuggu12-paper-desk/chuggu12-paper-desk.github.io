@@ -1,0 +1,113 @@
+/* design-dna tokens for "Paper Desk": Technical blueprint
+   Restore exactly: node <design-dna>/scripts/dna.mjs --from <this folder>/design-dna.json */
+
+:root {
+  color-scheme: dark;
+  --dna-bg: #003778; /* oklch(34.8% 0.123 256.9) */
+  --dna-surface: #114588; /* oklch(39.8% 0.124 257.0) */
+  --dna-ink: #ebf7f9; /* oklch(96.8% 0.013 208.8) */
+  --dna-muted: #88bdc2; /* oklch(76.3% 0.056 203.4) */
+  --dna-line: #007881; /* oklch(52.2% 0.089 204.0) */
+  --dna-line-strong: #539da4; /* oklch(65.1% 0.074 203.5) */
+  --dna-accent: #47e4f2; /* oklch(84.5% 0.128 203.8) */
+  --dna-accent-text: #47e4f2; /* oklch(84.5% 0.128 203.8) */
+  --dna-on-accent: #0b0b0b; /* oklch(15.0% 0.000 0.0) */
+  --dna-accent-2: #f2d07f; /* oklch(86.9% 0.107 87.4) */
+  --dna-on-accent-2: #0b0b0b; /* oklch(15.0% 0.000 0.0) */
+  --dna-accent-3: #ffb7d3; /* oklch(85.4% 0.090 354.1) */
+  --dna-on-accent-3: #0b0b0b; /* oklch(15.0% 0.000 0.0) */
+  --dna-highlight: #004349; /* oklch(34.9% 0.060 204.9) */
+
+  --dna-font-display: "Barlow Condensed", system-ui, "Segoe UI", sans-serif;
+  --dna-font-body: "Barlow", system-ui, "Segoe UI", sans-serif;
+  --dna-font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --dna-weight-display: 700;
+  --dna-weight-body: 400;
+  --dna-weight-strong: 700;
+  --dna-tracking-display: 0.04em;
+  --dna-ratio: 1.378;
+  --dna-step-0: 1.000rem;
+  --dna-step-1: clamp(1.234rem, 1.186rem + 0.213vw, 1.378rem);
+  --dna-step-2: clamp(1.524rem, 1.399rem + 0.556vw, 1.899rem);
+  --dna-step-3: clamp(1.881rem, 1.635rem + 1.090vw, 2.617rem);
+  --dna-step-4: clamp(2.321rem, 1.893rem + 1.903vw, 3.606rem);
+  --dna-step-5: clamp(2.866rem, 2.164rem + 3.116vw, 4.969rem);
+  --dna-step-6: clamp(3.500rem, 2.384rem + 4.958vw, 6.847rem);
+  --dna-step-m2: 0.527rem;
+  --dna-step-m1: 0.726rem;
+  --dna-label-transform: uppercase;
+  --dna-label-variant: normal;
+  --dna-label-tracking: 0.08em;
+
+  --dna-space-1: 0.237rem;
+  --dna-space-2: 0.475rem;
+  --dna-space-3: 0.712rem;
+  --dna-space-4: 0.95rem;
+  --dna-space-5: 1.425rem;
+  --dna-space-6: 1.9rem;
+  --dna-space-7: 2.85rem;
+  --dna-space-8: 3.8rem;
+  --dna-space-9: 5.7rem;
+  --dna-space-10: 7.6rem;
+
+  --dna-radius-sm: 0px;
+  --dna-radius-md: 0px;
+  --dna-radius-lg: 0px;
+  --dna-border: 1px;
+  --dna-shadow: none;
+
+  --dna-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --dna-dur-fast: 180ms;
+  --dna-dur-base: 500ms;
+  --dna-dur-slow: 1200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dna-dur-fast: 0ms; --dna-dur-base: 0ms; --dna-dur-slow: 0ms; }
+}
+
+/* A starting point, not a theme: restyle freely inside the brief. */
+body {
+  background: var(--dna-bg);
+  color: var(--dna-ink);
+  font: var(--dna-weight-body) 1rem/1.6 var(--dna-font-body);
+}
+h1, h2, h3 {
+  font-family: var(--dna-font-display);
+  font-weight: var(--dna-weight-display);
+  letter-spacing: var(--dna-tracking-display);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+h1 { font-size: var(--dna-step-5); }
+h2 { font-size: var(--dna-step-3); }
+h3 { font-size: var(--dna-step-1); }
+b, strong { font-weight: var(--dna-weight-strong); }
+code, kbd, pre, samp { font-family: var(--dna-font-mono); }
+a { color: var(--dna-accent-text); }
+mark { background: var(--dna-highlight); color: var(--dna-ink); }
+::selection { background: var(--dna-accent); color: var(--dna-on-accent); }
+:focus-visible { outline: 3px solid var(--dna-accent-text); outline-offset: 3px; }
+input, select, textarea {
+  border: max(1px, var(--dna-border)) solid var(--dna-line-strong);
+  border-radius: var(--dna-radius-sm);
+}
+.dna-label {
+  font-size: var(--dna-step-m1);
+  text-transform: var(--dna-label-transform);
+  font-variant-caps: var(--dna-label-variant);
+  letter-spacing: var(--dna-label-tracking);
+}
+/* Blocks filled with an accent: text, links and focus rings take its partner colour. */
+.dna-on-accent { background: var(--dna-accent); color: var(--dna-on-accent); }
+.dna-on-accent-2 { background: var(--dna-accent-2); color: var(--dna-on-accent-2); }
+.dna-on-accent-3 { background: var(--dna-accent-3); color: var(--dna-on-accent-3); }
+:is(.dna-on-accent, .dna-on-accent-2, .dna-on-accent-3) a { color: inherit; text-decoration: underline; }
+:is(.dna-on-accent, .dna-on-accent-2, .dna-on-accent-3) :focus-visible { outline-color: currentColor; }
+
+/* Texture: blueprint-grid. Put the class on body or one hero band. */
+.dna-texture { background-image: linear-gradient(color-mix(in oklch, var(--dna-ink) 22%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--dna-ink) 22%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in oklch, var(--dna-ink) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--dna-ink) 9%, transparent) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+
+/* end design-dna tokens: add the site's own rules below this line or in another file */
