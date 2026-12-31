@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paper Desk · NSE paper-trading research</title>
-  <meta name="description" content="A personal research desk that paper-trades NSE stocks with Indian charges and measures whether a rule still makes money after costs. Paper money only: no broker, no real orders, no stock picks.">
+  <meta name="description" content="A personal research desk that paper-trades NSE stocks with Indian charges and measures whether a rule still makes money after costs. Paper money only: no broker, no real orders, not investment advice.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,7 +158,7 @@
         <p>Real-money mode exists only as a locked switch: no broker is connected, and no rule has shown an edge after costs.</p>
       </div>
 
-      <p class="measure">Over about three years of hourly data (724 sessions), every intraday version of the rules lost money after costs. The best filter tried, a daily moving-average alignment gate (5-day above 10-day above 20-day average) that the desk's rules do not use, cut the loss by three quarters but still did not make money.</p>
+      <p class="measure">Over about three years of hourly data (724 sessions), every intraday version of the rules lost money after costs. The best filter tried, a daily moving-average alignment gate (longs only when the 5-day average is above the 10-day and the 10-day above the 20-day, shorts only in the reverse order) that the desk's rules do not use, cut the loss by three quarters but still did not make money.</p>
 
       <figure class="costs">
         <h3 id="costs-h">Where the money goes</h3>
@@ -230,13 +230,13 @@
         </tbody>
         </table>
       </div>
-      <p class="measure">The desk's own dashboard, with all 6 of its sheets as they appear on the desk's PC (Desk, Stock charts &amp; decisions, Theory lab, Research &amp; tests, Last week, Today &amp; tomorrow), is published alongside these sheets: <a href="dashboard/">open the desk dashboard</a>. It names stocks and price levels as the paper desk's own record; see the notice below.</p>
+      <p class="measure">The desk's own dashboard, with all 6 of its sheets as they appear on the desk's PC (Desk, Stock charts &amp; decisions, Theory lab, Research &amp; tests, Last week, Today &amp; tomorrow), is published alongside these sheets: <a href="dashboard/">open the desk dashboard</a>. It names stocks and price levels: the paper desk's own record, and also forward-looking lists (the Today &amp; tomorrow sheet's next-session watch list and swing-book ranking, and the Theory lab's whole-share model portfolios), shown exactly as the desk drew them; see the notice below. It shows the desk's files as they stood, including results and wording these sheets correct: its Research &amp; tests sheet still prints the pre-fix decision "keep the baseline" and calls the 20 later days unseen; the "Every past week" part of its Last week sheet shows the 13-week run from before the 16 Nov engine fixes; its "What to expect" line divides a 56-session total by 57 and gives the old 15-stock watchlist's result as the live rules', which now trade the F&amp;O scan (−₹65.70 a day on 5-minute bars, sheet 4); and its Theory lab keeps older wording and works out its VaR column and one portfolio note on the desk's old ₹2,000 account instead of ₹20,000. Where they differ, the five sheets carry the checked figures.</p>
     </section>
 
     <section class="notice wrap" aria-labelledby="notice-h">
       <div class="notice-box">
         <h2 id="notice-h">Not investment advice</h2>
-        <p class="measure">This is a personal research project. Every number on this page comes from a paper simulation on free market data, after estimated Indian charges. No real money is traded. The author is not registered with SEBI as an investment adviser or research analyst. Nothing on this site is investment advice or a recommendation to buy, sell or hold any security, including the stocks and price levels the desk's dashboard shows as its own paper record. Past or simulated results do not predict future returns.</p>
+        <p class="measure">This is a personal research project. Every number on this page comes from a paper simulation on free market data, after estimated Indian charges. No real money is traded. The author is not registered with SEBI as an investment adviser or research analyst. Nothing on this site is investment advice or a recommendation to buy, sell or hold any security, including the stocks, price levels, watch lists, rankings and model portfolios the desk's dashboard shows. Past or simulated results do not predict future returns.</p>
       </div>
     </section>
   </main>

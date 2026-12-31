@@ -17,7 +17,7 @@ It also has a copy of the desk's own dashboard:
 
 - `dashboard/`: a snapshot of the dashboard the desk shows on its PC, with all 6 of its sheets (Desk, Stock charts & decisions, Theory lab, Research & tests, Last week, Today & tomorrow). The page is the desk's own with two additions: a note that it is a snapshot, and a small script that reads the saved answers in `dashboard/api/` instead of the desk's local server. It does not update by itself: a new snapshot replaces it. It is kept out of search results (`robots.txt` and a noindex tag).
 
-Every figure comes from the desk's own records. Sheets 2 to 5 and the dashboard snapshot are made from them by scripts that, like the desk's code, are kept out of this repository. The five sheets show only results after the fact, with no stock names, prices, watch lists or portfolios. The dashboard snapshot shows those as the desk's own paper record.
+Every figure comes from the desk's own records. Sheets 2 to 5 and the dashboard snapshot are made from them by scripts that, like the desk's code, are kept out of this repository. The five sheets show only results after the fact, with no stock names, prices, watch lists or portfolios. The dashboard snapshot shows them exactly as the desk drew them, including its forward-looking watch lists, rankings and model portfolios, and some of its results predate fixes that the five sheets carry.
 
 Not investment advice: every number is a paper simulation, nothing here is a recommendation to buy, sell or hold any security, and past or simulated results do not predict future returns.
 
