@@ -52,10 +52,10 @@ figcaption { color: var(--dna-muted); margin-top: var(--dna-space-3); }
 .head-accent { fill: var(--dna-accent); }
 .dim { fill: none; stroke: var(--dna-accent); stroke-width: 1.5; }
 .t-main { fill: var(--dna-ink); font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: 27px; letter-spacing: var(--dna-tracking-display); text-anchor: middle; }
-.t-sub { fill: var(--dna-muted); font-family: var(--dna-font-mono); font-size: 14px; text-anchor: middle; }
+.t-sub { fill: var(--dna-muted); font-family: var(--dna-font-mono); font-size: 15px; text-anchor: middle; }
 .t-dim { fill: var(--dna-accent-text); font-family: var(--dna-font-mono); font-size: 15px; text-anchor: middle; }
 .t-value { fill: var(--dna-accent-text); font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: 30px; text-anchor: middle; }
-.t-row { fill: var(--dna-muted); font-family: var(--dna-font-mono); font-size: 19px; }
+.t-row { fill: var(--dna-muted); font-family: var(--dna-font-mono); font-size: 18px; }
 .callout circle { fill: var(--dna-accent); }
 .callout text { fill: var(--dna-on-accent); font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: 20px; text-anchor: middle; dominant-baseline: central; }
 .bar-edge { fill: var(--dna-accent); }
@@ -89,8 +89,10 @@ figcaption { color: var(--dna-muted); margin-top: var(--dna-space-3); }
 .verdict { padding: var(--dna-space-5) var(--dna-space-6); margin-bottom: var(--dna-space-6); max-width: 46rem; }
 .verdict p { margin: 0; }
 .verdict .verdict-line { font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: var(--dna-step-3); text-transform: uppercase; line-height: 1.05; margin-block: var(--dna-space-2) var(--dna-space-3); }
-.costs { margin-block: var(--dna-space-7); max-width: 46rem; padding: var(--dna-space-5); border: var(--dna-border) solid var(--dna-line-strong); background: var(--dna-surface); }
+.costs { margin-block: var(--dna-space-7); max-width: 31rem; padding: var(--dna-space-3); border: var(--dna-border) solid var(--dna-line-strong); background: var(--dna-surface); }
 .costs h3 { margin: 0 0 var(--dna-space-4); text-transform: uppercase; }
+.costs svg { max-width: 27rem; }
+@media (min-width: 600px) { .costs { padding: var(--dna-space-5); } }
 .table-wrap { overflow-x: auto; max-width: 52rem; }
 .results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .results caption { text-align: left; color: var(--dna-muted); padding-bottom: var(--dna-space-3); }
