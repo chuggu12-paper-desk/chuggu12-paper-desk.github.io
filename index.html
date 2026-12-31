@@ -40,6 +40,7 @@
       <li><a href="weeks.html"><span class="no">03</span> Week by week</a></li>
       <li><a href="days.html"><span class="no">04</span> Day by day</a></li>
       <li><a href="theories.html"><span class="no">05</span> Theory notes</a></li>
+      <li><a href="dashboard/" class="dash-link">Desk dashboard · all 6 sheets</a></li>
     </ol>
   </nav>
 
@@ -157,7 +158,7 @@
         <p>Real-money mode exists only as a locked switch: no broker is connected, and no rule has shown an edge after costs.</p>
       </div>
 
-      <p class="measure">Over about three years of hourly data (724 sessions), every intraday version of the rules lost money after costs. The best filter, a daily trend gate, cut the loss by three quarters but still did not make money.</p>
+      <p class="measure">Over about three years of hourly data (724 sessions), every intraday version of the rules lost money after costs. The best filter tried, a daily moving-average alignment gate (5-day above 10-day above 20-day average) that the desk's rules do not use, cut the loss by three quarters but still did not make money.</p>
 
       <figure class="costs">
         <h3 id="costs-h">Where the money goes</h3>
@@ -187,7 +188,7 @@
 
       <div class="table-wrap">
         <table class="results">
-          <caption>Paper results after Indian charges, ₹20,000 capital (checked 17 Nov 2026)</caption>
+          <caption>Paper results after Indian charges, ₹20,000 capital (checked 17 Nov 2026). The hourly re-run covers 720 sessions: one early week of the 724-session test had dropped out of Yahoo's hourly history.</caption>
           <thead>
             <tr>
               <th scope="col" class="dna-label">Test</th>
@@ -209,7 +210,7 @@
           </tbody>
         </table>
       </div>
-      <p class="measure note">Scanning every F&amp;O stock traded about twice as often and lost more. The gap is not statistically significant, so the fair reading is "no sign the scan helps".</p>
+      <p class="measure note">Scanning every F&amp;O stock traded two to three times as often and lost more. The gap is not statistically significant, so the fair reading is "no sign the scan helps".</p>
     </section>
 
     <section class="register wrap" aria-labelledby="reg-h">
@@ -229,12 +230,13 @@
         </tbody>
         </table>
       </div>
+      <p class="measure">The desk's own dashboard, with all 6 of its sheets as they appear on the desk's PC (Desk, Stock charts &amp; decisions, Theory lab, Research &amp; tests, Last week, Today &amp; tomorrow), is published alongside these sheets: <a href="dashboard/">open the desk dashboard</a>. It names stocks and price levels as the paper desk's own record; see the notice below.</p>
     </section>
 
     <section class="notice wrap" aria-labelledby="notice-h">
       <div class="notice-box">
         <h2 id="notice-h">Not investment advice</h2>
-        <p class="measure">This is a personal research project. Every number on this page comes from a paper simulation on free market data, after estimated Indian charges. None of it is a recommendation to buy or sell anything, and past or simulated results do not predict future returns. Nothing here is advice from a SEBI-registered investment adviser or research analyst, and the desk publishes no stock picks or trade calls.</p>
+        <p class="measure">This is a personal research project. Every number on this page comes from a paper simulation on free market data, after estimated Indian charges. No real money is traded. The author is not registered with SEBI as an investment adviser or research analyst. Nothing on this site is investment advice or a recommendation to buy, sell or hold any security, including the stocks and price levels the desk's dashboard shows as its own paper record. Past or simulated results do not predict future returns.</p>
       </div>
     </section>
   </main>

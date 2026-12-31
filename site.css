@@ -244,3 +244,7 @@ td > .badge:first-child { margin-left: 0; }
 /* A wide table's caption stays inside the visible box, so it wraps on screen instead of running
    off with the table's far columns; it also stays put while the columns scroll. */
 .table-wrap[tabindex] .data caption { position: sticky; left: 0; max-width: calc(100vw - 2 * var(--dna-space-5) - 1rem); }
+
+/* The link to the desk's own dashboard sits after the numbered sheets and reads as a different kind of thing. */
+.sheet-index a.dash-link { border-color: var(--dna-accent-2); }
+.sheet-index a.dash-link:hover { border-color: var(--dna-accent); }

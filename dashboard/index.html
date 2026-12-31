@@ -1,0 +1,635 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Paper Trading Desk</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e3e3de;--up:#137333;--down:#b3261e;--accent:#3b5bdb;--sma50:#c2410c;--sma200:#7c3aed}
+@media (prefers-color-scheme: dark){:root{--bg:#141413;--card:#1f1f1d;--ink:#ecece8;--muted:#a3a39d;--line:#33332f;--up:#5bd17a;--down:#ff8a80;--accent:#8ea2ff;--sma50:#fb923c;--sma200:#c4b5fd}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:1150px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0}h2{font-size:15px;margin:18px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sub{color:var(--muted);margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.k{color:var(--muted);font-size:12px}
+.v{font-size:20px;font-weight:600;margin-top:2px}.pos{color:var(--up)}.neg{color:var(--down)}.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}td.wrap{white-space:normal;min-width:220px}.small{font-size:12px;color:var(--muted)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:6px 2px}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.why p{margin:6px 0}.why li{margin:4px 0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line)}
+.badge.bullish{color:var(--up);border-color:var(--up)}.badge.bearish{color:var(--down);border-color:var(--down)}
+select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+svg .grid{stroke:var(--line)}svg .axis{fill:var(--muted);font-size:11px}svg .wick.up{stroke:var(--up)}svg .wick.down{stroke:var(--down)}
+svg .body.up{fill:var(--up)}svg .body.down{fill:var(--down)}svg .ln{fill:none;stroke-width:1.6}svg .ln.vwap{stroke:var(--accent)}
+svg .ln.sma50{stroke:var(--sma50)}svg .ln.sma200{stroke:var(--sma200)}svg .lvl{stroke-width:1.2}svg .lvl.or{stroke:var(--muted);stroke-dasharray:5 4}
+svg .lvl.entry{stroke:var(--accent)}svg .lvl.stop{stroke:var(--down);stroke-dasharray:6 3}svg .lvl.tgt{stroke:var(--up);stroke-dasharray:6 3}svg .lvl.hi52{stroke:var(--muted);stroke-dasharray:2 4}
+svg .lbl{font-size:11px;fill:var(--muted)}svg .mk.sig{fill:var(--accent)}svg .mk.fill{fill:var(--ink)}svg .mk.exit{fill:var(--sma50)}svg .mk.blk{fill:var(--muted)}
+.note{color:var(--muted);font-size:12px;margin-top:14px}
+h3{font-size:13px;margin:14px 0 6px}.tabs button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px}
+.warn{background:var(--card);border:1px solid var(--sma50);border-left-width:4px;border-radius:10px;padding:8px 12px;margin:6px 0 8px}
+tr.hl td{background:var(--hl)}tr.dim td{color:var(--muted)}.badge.pick{color:var(--accent);border-color:var(--accent);margin-left:6px}
+svg .ln.main{stroke:var(--accent);stroke-width:2}svg .ln.bench{stroke:var(--muted);stroke-dasharray:5 3}
+:root{--hl:#eef1fd;--bad:#fdecea}@media (prefers-color-scheme: dark){:root{--hl:#262b45;--bad:#3a1f1d}}
+.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 4px}.badge.paper{color:var(--up);border-color:var(--up);font-weight:600}
+.modes{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.modes button{font:inherit;font-size:12px;border:0;background:transparent;color:var(--ink);padding:4px 11px;cursor:pointer}
+.modes button[aria-checked=true]{background:var(--ink);color:var(--bg)}.modes button[aria-disabled=true]{color:var(--muted);cursor:not-allowed}
+.modes .lock{margin-left:5px;padding:0 6px;border:1px solid var(--line);border-radius:999px;font-size:11px}
+.modes button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.badge.held{color:var(--up);border-color:var(--up)}.badge.broken{color:var(--down);border-color:var(--down);font-weight:600}
+tr.bad td{background:var(--bad)}.lessons li{margin:6px 0}
+/* One colour per rule set on the "every past week" chart; a dash pattern too, so the lines differ without colour. */
+:root{--rs0:#3b5bdb;--rs1:#c2410c;--rs2:#0f766e;--rs3:#a21caf;--rs4:#a16207;--rs5:#475569}
+@media (prefers-color-scheme: dark){:root{--rs0:#8ea2ff;--rs1:#fb923c;--rs2:#2dd4bf;--rs3:#f0abfc;--rs4:#facc15;--rs5:#cbd5e1}}
+svg .ln.rs0{stroke:var(--rs0);stroke-width:2.4}svg .ln.rs1{stroke:var(--rs1)}svg .ln.rs2{stroke:var(--rs2);stroke-dasharray:7 3}
+svg .ln.rs3{stroke:var(--rs3);stroke-dasharray:2 3}svg .ln.rs4{stroke:var(--rs4);stroke-dasharray:12 4}svg .ln.rs5{stroke:var(--rs5);stroke-dasharray:2 3}
+.legend i.sw{height:0;border-top:3px solid}.legend i.rs0{border-color:var(--rs0)}.legend i.rs1{border-color:var(--rs1)}
+.legend i.rs2{border-color:var(--rs2);border-top-style:dashed}.legend i.rs3{border-color:var(--rs3);border-top-style:dotted}
+.legend i.rs4{border-color:var(--rs4);border-top-style:dashed}.legend i.rs5{border-color:var(--rs5);border-top-style:dotted}
+.ws-mode{margin:14px 0 4px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><meta name="description" content="Snapshot of the paper desk's own dashboard, all 6 sheets: paper money only, not investment advice.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>.snap{background:var(--card);border:1px solid var(--accent);border-left-width:4px;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}.snap a{color:var(--accent);font-weight:600}.snap a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style>
+<script>
+/* Static snapshot: the desk's dashboard asks its local server for /api/...; here each answer is a saved file. */
+(function () {
+  var realFetch = window.fetch.bind(window), saved = new Map();
+  var FILES = {"/api/state": "state", "/api/account": "account", "/api/theory": "theory", "/api/research": "research",
+               "/api/week": "week", "/api/weeks": "weeks", "/api/after_hours": "after_hours"};
+  var SYMBOL = /^[A-Za-z0-9.^&_-]{1,30}$/;
+  function safe(s) {
+    return s.replace(/[^A-Za-z0-9.-]/g, function (c) {
+      return "_" + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0");
+    });
+  }
+  function answer(text) {
+    return new Response(text, {status: 200, headers: {"Content-Type": "application/json"}});
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "", file, missing = null;
+    if (url.indexOf("/api/chart?s=") === 0) {
+      var s = decodeURIComponent(url.slice(13));
+      if (!SYMBOL.test(s)) return Promise.resolve(answer('{"error":"unknown stock"}'));
+      file = "api/chart/" + safe(s) + ".json";
+      missing = JSON.stringify({error: "no chart data for " + s + " yet"});
+    } else if (Object.prototype.hasOwnProperty.call(FILES, url)) {
+      file = "api/" + FILES[url] + ".json";
+    } else {
+      return realFetch(input, init);
+    }
+    if (!saved.has(file)) {
+      saved.set(file, realFetch(file).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      }));
+    }
+    return saved.get(file).then(answer, function (e) {
+      saved.delete(file);
+      if (missing) return answer(missing);
+      throw e;
+    });
+  };
+})();
+</script>
+</head><body><main>
+<div class="snap" role="note"><b>Snapshot, not live.</b> The paper desk's own dashboard as it stood on 31 Dec 2026 at 10:38 IST; it does not update. Paper money only: the desk places no real orders. The stocks and price levels below are its own paper record, not advice or a recommendation to buy, sell or hold. The author is not registered with SEBI as an investment adviser or research analyst. <a href="../">Paper Desk home</a></div>
+<div class="top"><h1>Paper Trading Desk</h1>
+<div class="tabs" role="tablist"><button role="tab" data-tab="desk" aria-selected="true">1. Desk</button>
+<button role="tab" data-tab="charts" aria-selected="false">2. Stock charts &amp; decisions</button>
+<button role="tab" data-tab="theory" aria-selected="false">3. Theory lab</button>
+<button role="tab" data-tab="research" aria-selected="false">4. Research &amp; tests</button>
+<button role="tab" data-tab="week" aria-selected="false">5. Last week</button>
+<button role="tab" data-tab="after" aria-selected="false">6. Today &amp; tomorrow</button></div></div>
+<div class="acct" id="acct"><span class="badge paper" id="acctBadge">TRYING &middot; paper money</span>
+<div class="modes" role="radiogroup" aria-label="Trying or doing?">
+<button type="button" role="radio" id="modeTrying" aria-checked="true" tabindex="0">Trying (paper money)</button>
+<button type="button" role="radio" id="modeDoing" aria-checked="false" aria-disabled="true" tabindex="-1" aria-describedby="lockPanel"><span id="doingLabel">Doing (real money)</span><span class="lock">locked</span></button></div></div>
+<div class="warn" id="lockPanel" role="note" hidden><b>Real money is locked.</b> <span id="lockWhy">The desk has no broker connection and never places real orders.</span></div>
+<p class="sub" id="sub">Loading...</p>
+
+<section id="tab-desk">
+<div class="grid" id="cards"></div>
+<section id="scanBox" aria-labelledby="scanTitle" hidden><h2 id="scanTitle">Stocks in play</h2><div class="why"><p id="scanLine"></p></div></section>
+<h2>Open positions</h2><div class="tbl"><table id="pos"></table></div>
+<h2>Closed trades</h2><div class="tbl"><table id="trades"></table></div>
+<h2>Desk log</h2><div class="tbl"><table id="events"></table></div>
+</section>
+
+<section id="tab-charts" hidden>
+<p><label>Stock <select id="sym"></select></label> <span id="tiltBadge"></span> <span class="small" id="symMeta"></span></p>
+<h2>Today: 5-minute bars</h2><p class="warn" id="watchNote" role="note" hidden></p><div class="chart" id="cIntra"></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>VWAP / entry</span><span><i style="background:var(--muted)"></i>Opening range</span>
+<span><i style="background:var(--down)"></i>Stop</span><span><i style="background:var(--up)"></i>Target</span><span>▲▼ signal / fill / exit (hover for details)</span></div>
+<h2>Previous knowledge: last year, daily</h2><div class="chart" id="cDaily"></div>
+<div class="legend"><span><i style="background:var(--sma50)"></i>50-day average</span><span><i style="background:var(--sma200)"></i>200-day average</span><span><i style="background:var(--muted)"></i>52-week high</span></div>
+<div class="cols"><div><h2>Why the desk did what it did</h2><div class="why" id="why"></div></div>
+<div><h2>Theory check for this stock</h2><div class="tbl"><table id="thStock"></table></div></div></div>
+</section>
+
+<section id="tab-theory" hidden>
+<p class="small">Every number here is computed from about a year of daily prices before the trading day. Each theory carries an
+evidence rating from our research: <b>strong</b> = replicated across markets; <b>moderate</b> = real but smaller after costs;
+<b>weak</b> = popular but poorly supported. Descriptive readings (risk, past returns) are not predictions. The desk's
+<b>theory gate</b> uses only the best-evidenced family (trend and momentum) to avoid trading against the daily trend.</p>
+<p class="small" id="thScope" hidden></p>
+<h2>Every stock, every theory</h2><div class="tbl"><table id="thAll"></table></div>
+<h2>Portfolio optimisation for the desk's capital (whole shares)</h2><div class="tbl"><table id="pf"></table></div><ul class="small" id="pfNotes"></ul>
+<h2>How the stocks move together (correlation of daily returns)</h2><div class="tbl"><table id="corr"></table></div>
+<h2>The theories explained</h2><div class="tbl"><table id="gloss"></table></div>
+</section>
+
+<section id="tab-research" hidden>
+<p class="small">Results of the lead's research scripts, read from <code>backtest.json</code> and <code>swing.json</code> in the data folder.
+Every sentence and number below comes from those files; nothing is estimated on this page.</p>
+<div class="why" id="rsEmpty" hidden><p>No research results yet. From the desk folder, run:</p>
+<pre><code>python run_backtest.py --walk-forward --variants variants.json
+python run_swing.py</code></pre><p class="small">They write backtest.json and swing.json; then reopen this sheet.</p></div>
+<section id="rs-verdict"><h2>Verdict</h2><div class="why" id="rsVerdict"><p class="small">Loading...</p></div></section>
+<section id="rs-intraday"><h2>Intraday walk-forward</h2><div id="rsIntra"></div></section>
+<section id="rs-swing"><h2>Swing book</h2><div id="rsSwing"></div></section>
+<section id="rs-swing-broad" hidden><h2>Swing book on a broader 50-stock universe (robustness check)</h2>
+<p class="small">Same rules on roughly today's Nifty 50 (<code>python run_swing.py --universe broad</code>). Still today's winners, so still flattering.</p><div id="rsSwingBroad"></div></section>
+<section id="rs-caveats"><h2>Caveats</h2><ul class="small" id="rsCaveats"></ul></section>
+</section>
+
+<section id="tab-week" hidden>
+<p class="small">The desk's rules tried on last week with paper money, the balance carried from day to day. Read from
+<code>week.json</code> in the data folder; nothing on this sheet is estimated.</p>
+<div class="why" id="wkEmpty" hidden><p>No week has been tried yet.</p>
+<p>Run TRY_LAST_WEEK.cmd (or python run_week.py) to try last week with paper money.</p></div>
+<div id="wkBody" hidden>
+<p class="sub" id="wkHead"></p><p class="small" id="wkRules"></p>
+<div class="grid" id="wkCards"></div>
+<h2>Balance through the week</h2><div class="chart" id="wkChart"></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>Paper balance (Rs): the start of the week, then each day's close</span></div>
+<h2>Day by day</h2><div class="tbl"><table id="wkDays"></table></div>
+<h2>Every trade</h2><div class="tbl"><table id="wkTrades"></table></div>
+<h2>Signals the rules blocked</h2><h3>Grouped by reason</h3><div class="tbl"><table id="wkReasons"></table></div>
+<h3>Each blocked signal</h3><div class="tbl"><table id="wkBlocked"></table></div>
+<h2>Rules to keep</h2><div class="tbl"><table id="wkChecks"></table></div>
+<h2>Same week with research variants</h2>
+<p class="warn" role="note"><b>For context, not for choosing:</b> one week is far too short to choose a rule. A variant that
+looks best this week can still lose over the 57 days; compare with the 57-day column, and see FINDINGS.md.</p>
+<div class="tbl"><table id="wkWhatIf"></table></div><div id="wkScaled"></div>
+<h2>Forward test of the pre-registered changes</h2><div id="wkForward"></div>
+<h2>Lessons</h2><div id="wkLessons"></div>
+</div>
+<section id="ws-all" aria-labelledby="wsTitle"><h2 id="wsTitle">Every past week</h2>
+<div class="why" id="wsEmpty" hidden><p>No past weeks have been tried yet.</p>
+<p>Run python run_weeks.py to try every past week.</p></div>
+<div id="wsBody" hidden>
+<p class="sub" id="wsHead"></p><p class="small" id="wsHow"></p>
+<p class="warn" role="note" id="wsNote"></p>
+<h3>Every rule set, all weeks</h3><div class="tbl"><table id="wsSummary"></table></div>
+<p class="ws-mode"><label>Slippage for the chart and the week-by-week table <select id="wsMode">
+<option value="normal">Normal</option><option value="stress">Stress</option></select></label></p>
+<h3 id="wsChartTitle">One account carried through every week</h3><div class="chart" id="wsChart"></div><div class="legend" id="wsLegend"></div>
+<h3 id="wsWeeksTitle">Week by week: net (Rs), a fresh account each week</h3><div class="tbl"><table id="wsWeeks"></table></div>
+</div>
+</section>
+</section>
+<section id="tab-after" hidden>
+<div class="why" id="ahEmpty" hidden><p>No after-hours run yet.</p>
+<p>Run python run_after_hours.py after the close; the daily schedule does it at 16:10.</p></div>
+<div id="ahBody" hidden>
+<p class="sub" id="ahHead"></p>
+<div class="grid" id="ahCards"></div>
+<div class="why" id="ahSummary"></div>
+<h2>The day re-run through every rule set</h2><p class="small" id="ahRulesNote"></p><div class="tbl"><table id="ahRules"></table></div>
+<h2>Near misses: breaks the rules stopped</h2><div class="tbl"><table id="ahMisses"></table></div>
+<h2>Opening volume</h2><p class="small" id="ahOpenNote"></p><div class="tbl"><table id="ahOpen"></table></div>
+<h2>Next session: stocks to watch</h2>
+<p class="small">A list to watch, not a list to buy. Score = the day's volume against its 20-day average, +1 for a close beyond
+the 20-day high or low, +0.5 near the 20-day high, +0.5 for a move of 2% or more.</p>
+<div class="tbl"><table id="ahWatch"></table></div>
+<h2>Market</h2><div class="why"><ul id="ahMarket"></ul></div>
+<h2>What to expect</h2><p id="ahEstimate"></p>
+<h2>Swing book: momentum ranking at the close</h2><p class="small" id="ahSwingNote"></p><div class="tbl"><table id="ahSwing"></table></div>
+<h2>Headlines</h2><p class="small">Google News, last 24 hours, titles only and not checked. Untrusted text: shown as plain text.</p>
+<div id="ahHeads"></div>
+<div id="ahErrors"></div>
+</div>
+</section>
+<p class="note">Paper money only. No real orders are placed. Prices from Yahoo Finance may be delayed. Theories describe tendencies, not guarantees.</p>
+</main><script>
+const NS="http://www.w3.org/2000/svg";
+const fmt=(n,d=2)=>n==null?"-":Number(n).toLocaleString("en-IN",{maximumFractionDigits:d});
+const pct=(x,s=false,d=1)=>x==null?"-":(s&&x>0?"+":"")+(x*100).toFixed(d)+"%";
+const short=s=>(s||"").replace(".NS","").replace(".BO","");
+const tIST=ts=>new Date(ts*1000).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Kolkata"});
+const dIST=ts=>new Date(ts*1000).toLocaleDateString("en-IN",{day:"2-digit",month:"short",timeZone:"Asia/Kolkata"});
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function sv(tag,a){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);return e}
+function table(t,cols,rows,rowCls){t.textContent="";const h=t.insertRow();cols.forEach(c=>{const th=el("th",c[0]);h.appendChild(th)});
+ if(!rows.length){const r=t.insertRow();const td=r.insertCell();td.colSpan=cols.length;td.textContent="None yet";return}
+ rows.forEach(x=>{const r=t.insertRow();if(rowCls)r.className=rowCls(x)||"";cols.forEach(c=>{const td=r.insertCell();const v=c[1](x);if(v instanceof Node)td.appendChild(v);else td.textContent=v==null?"-":v;if(c[2])td.className=c[2](x)||""})})}
+function card(k,v,cls){const d=el("div",null,"card");d.append(el("div",k,"k"),el("div",v,"v "+(cls||"")));return d}
+// ---------- tabs ----------
+let active="desk";document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{active=b.dataset.tab;
+ document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ ["desk","charts","theory","research","week","after"].forEach(n=>document.getElementById("tab-"+n).hidden=n!==active);
+ if(active==="charts")loadChart();if(active==="theory")loadTheory();if(active==="research")loadResearch();if(active==="week"){loadWeek();loadWeeks()}if(active==="after")loadAfter()});
+// ---------- account bar: trying (paper) is the only mode; doing (real money) is locked and cannot be chosen here ----------
+const mT=document.getElementById("modeTrying"),mD=document.getElementById("modeDoing"),lockP=document.getElementById("lockPanel");
+function showLock(on){lockP.hidden=!on}
+mT.onclick=()=>{mT.setAttribute("aria-checked","true");showLock(false)};mT.onfocus=()=>showLock(false);
+// The locked option stays focusable (aria-disabled, not disabled) so keyboard users can reach the reason; it never becomes checked.
+mD.onclick=e=>{e.preventDefault();mD.setAttribute("aria-checked","false");mT.setAttribute("aria-checked","true");showLock(true)};mD.onfocus=()=>showLock(true);
+document.querySelector(".modes").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+ e.preventDefault();const to=document.activeElement===mT?mD:mT;mT.tabIndex=to===mT?0:-1;mD.tabIndex=to===mD?0:-1;to.focus()});
+async function loadAccount(){let a;try{a=await (await fetch("/api/account")).json()}catch(e){return}if(!a||typeof a!=="object")return;
+ document.getElementById("acctBadge").textContent="TRYING · paper money"+(a.capital!=null?" · Rs "+fmt(a.capital,0):"");
+ if(a.label)mT.textContent=a.label;if(a.doing_label)document.getElementById("doingLabel").textContent=a.doing_label;
+ if(a.doing_locked_reason)document.getElementById("lockWhy").textContent=a.doing_locked_reason}
+// ---------- sheet 1: desk ----------
+let STATE=null,THEORY=null;
+async function tick(){try{const s=await (await fetch("/api/state")).json();STATE=s;
+ document.getElementById("sub").textContent=`${s.mode||""} | ${s.day||""} | updated ${s.updated||"-"} | data delay ${s.delay_min==null?"-":Math.round(s.delay_min)+" min"} | AI: ${s.ai?s.ai.status:"-"}${s.halted?" | HALTED: "+s.halted:""}`;
+ const c=document.getElementById("cards");c.textContent="";const pnl=(s.realized||0)+(s.unrealized||0);
+ c.append(card("Equity (Rs)",fmt(s.equity)),card("Day P&L (Rs)",fmt(pnl),pnl>0?"up":pnl<0?"down":""),card("Realized (Rs)",fmt(s.realized)),
+  card("Trades",String((s.trades||[]).length)),card("AI tokens",fmt(s.ai?s.ai.tokens:0)),card("AI cost (USD)",fmt(s.ai?s.ai.cost_usd:0,4)));
+ showScan(s.scan);
+ table(document.getElementById("pos"),[["Stock",x=>x.symbol],["Side",x=>x.side],["Qty",x=>x.qty],["Entry",x=>fmt(x.entry)],["Stop",x=>fmt(x.stop)],["Target",x=>fmt(x.target)],["Last",x=>fmt(x.last)]],s.positions||[]);
+ table(document.getElementById("trades"),[["Stock",x=>x.symbol],["Side",x=>x.side],["Qty",x=>x.qty],["Entry",x=>fmt(x.entry_px)],["Exit",x=>fmt(x.exit_px)],["Why",x=>x.reason],["Charges",x=>fmt(x.charges)],["Net (Rs)",x=>fmt(x.net),x=>x.net>0?"up":x.net<0?"down":""]],(s.trades||[]).slice().reverse());
+ table(document.getElementById("events"),[["Time",x=>x.time],["What",x=>x.kind],["Stock",x=>x.symbol],["Details",x=>x.why||x.ai||(x.qty?`${x.side||""} ${x.qty} @ ${x.px||x.ref||""}`:""),()=>"wrap"]],(s.events||[]).slice().reverse().slice(0,40));
+ // The chart list changes at the 09:30 scan; redraw at once if the stock on screen left it.
+ if(fillSymbols()&&active==="charts")loadChart();
+}catch(e){document.getElementById("sub").textContent="Waiting for the desk... ("+e+")"}}
+// ---------- sheet 1: today's stocks in play (scan mode); the panel stays hidden in watchlist mode ----------
+// An opening-volume ratio cut (never rounded) to two decimals, as the engine does, so 1.497 never reads as a 1.5x pass.
+const ratioX=v=>typeof v==="number"&&isFinite(v)?(Math.floor(v*100+1e-9)/100).toFixed(2)+"x":"-";
+// What a finished scan found, without its time: "23 of 218 reached 1.5x; watching the top 20: TATAPOWER 2.31x, ...".
+function scanFound(sc){const rmin=sc.rvol_min==null?"?":sc.rvol_min,scanned=sc.scanned==null?"?":sc.scanned;
+ const names=rows=>recs(rows).map(r=>short(String(r.symbol||"?"))+" "+ratioX(r.rvol)).join(", ");
+ const play=recs(sc.in_play),cap=play.length<sc.passed?" the top "+play.length:"";   // more passed than the top_k cap
+ if(play.length)return`${sc.passed==null?"?":sc.passed} of ${scanned} reached ${rmin}x; watching${cap}: ${names(play)}`;
+ return`none of ${scanned} reached ${rmin}x; highest: ${names(sc.best)||"none"}`}
+// The opening-volume scan in one sentence: Desk.scan_summary() on sheet 1, after_hours.json "scan" on sheet 6 (past=true).
+function scanText(sc,past){const rmin=sc.rvol_min==null?"?":sc.rvol_min,size=sc.size==null?"?":sc.size,list=sc.list?" ("+sc.list+")":"";
+ if(!sc.at)return past?`No opening-volume scan on record for this day: ${size} stocks${list}.`:`Scanning ${size} stocks${list}: once the opening window (09:15-09:30) has closed, only stocks with opening volume of ${rmin}x or more${sc.top_k?" (the top "+sc.top_k+")":""} can trade.`;
+ return`Scan ${sc.at}: ${scanFound(sc)}.`}
+function showScan(sc){const on=!!(sc&&typeof sc==="object"&&!Array.isArray(sc)&&sc.enabled!==false);document.getElementById("scanBox").hidden=!on;
+ if(on)document.getElementById("scanLine").textContent=scanText(sc,false)}
+// ---------- charts ----------
+function draw(box,bars,o){box.textContent="";if(!bars||!bars.length){box.append(el("p","No bars yet for this stock.","small"));return}
+ const W=Math.max(320,box.clientWidth-12),H=o.h||320,L=6,R=62,T=10,B=22;let lo=Infinity,hi=-Infinity;
+ bars.forEach(b=>{lo=Math.min(lo,b[3]);hi=Math.max(hi,b[2])});(o.levels||[]).forEach(l=>{if(l.y!=null){lo=Math.min(lo,l.y);hi=Math.max(hi,l.y)}});
+ (o.lines||[]).forEach(s=>s.v.forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));const p=(hi-lo)*0.06||1;lo-=p;hi+=p;
+ const n=bars.length,cw=(W-L-R)/n,x=i=>L+cw*(i+0.5),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ const g=sv("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",height:H,role:"img","aria-label":o.label});
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,yy=y(v);g.append(sv("line",{x1:L,x2:W-R,y1:yy,y2:yy,class:"grid"}));const t=sv("text",{x:W-R+5,y:yy+4,class:"axis"});t.textContent=fmt(v);g.append(t)}
+ if(o.candles){bars.forEach((b,i)=>{const c=b[4]>=b[1]?"up":"down",w=Math.max(1.5,cw*0.62);g.append(sv("line",{x1:x(i),x2:x(i),y1:y(b[2]),y2:y(b[3]),class:"wick "+c}));
+  const t1=y(Math.max(b[1],b[4])),t2=y(Math.min(b[1],b[4]));g.append(sv("rect",{x:x(i)-w/2,y:t1,width:w,height:Math.max(1,t2-t1),class:"body "+c}))})}
+ (o.lines||[]).forEach(s=>{let d="";s.v.forEach((v,i)=>{if(v==null)return;d+=(d?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1)});if(d)g.append(sv("path",{d,class:"ln "+s.c}))});
+ (o.levels||[]).forEach(l=>{if(l.y==null)return;const yy=y(l.y);g.append(sv("line",{x1:L,x2:W-R,y1:yy,y2:yy,class:"lvl "+l.c}));const t=sv("text",{x:L+4,y:yy-3,class:"lbl"});t.textContent=l.t+" "+fmt(l.y);g.append(t)});
+ const idx={};bars.forEach((b,i)=>idx[b[0]]=i);(o.marks||[]).forEach(m=>{const i=idx[m.ts];if(i==null)return;const up=m.up,px=x(i),py=up?y(bars[i][3])+11:y(bars[i][2])-11;
+  const pts=up?`${px-6},${py+7} ${px+6},${py+7} ${px},${py-3}`:`${px-6},${py-7} ${px+6},${py-7} ${px},${py+3}`;const pg=sv("polygon",{points:pts,class:"mk "+m.c});const tt=sv("title",{});tt.textContent=m.t;pg.append(tt);g.append(pg)});
+ const step=Math.max(1,Math.ceil(n/7));for(let i=0;i<n;i+=step){const t=sv("text",{x:x(i),y:H-6,class:"axis","text-anchor":"middle"});t.textContent=o.tf(bars[i][0]);g.append(t)}
+ box.append(g)}
+// Sheet 2 lists only stocks that have chart files: the snapshot's "shown" (scan mode: today's stocks in play, best first
+// with their opening volume, then anything traded or open), else the older universe list. Items are [symbol, label].
+function chartStocks(){const shown=STATE&&Array.isArray(STATE.shown)?STATE.shown.filter(s=>typeof s==="string"&&s):null;
+ if(!shown){const u=(STATE&&STATE.universe)||(THEORY&&THEORY.universe);return(Array.isArray(u)?u:[]).filter(s=>typeof s==="string"&&s).map(s=>[s,short(s)])}
+ const rv=new Map();recs(obj(STATE.scan).in_play).forEach(r=>{if(shown.includes(r.symbol)&&!rv.has(r.symbol))rv.set(r.symbol,r.rvol)});
+ return[...rv.keys()].concat(shown.filter(s=>!rv.has(s))).map(s=>[s,rv.has(s)?`${short(s)} (${ratioX(rv.get(s))}, in play)`:short(s)])}
+// Rebuilds the picker only when the list or a label changes (the state arrives every 5 s); true if the selection changed.
+let CUR=null;function fillSymbols(){const sel=document.getElementById("sym"),list=chartStocks(),key=list.map(x=>x.join("=")).join("|");
+ if(sel.dataset.key===key)return false;const keep=sel.value;sel.dataset.key=key;sel.textContent="";
+ list.forEach(([s,label])=>{const o=el("option",label);o.value=s;sel.appendChild(o)});
+ if(keep&&list.some(x=>x[0]===keep))sel.value=keep;sel.onchange=()=>loadChart();return sel.value!==keep}
+// Why a listed stock can no longer trade today (chart file "watched": false): the desk is done with it (one entry
+// decision per stock a day: traded, vetoed or blocked by a day limit), or it missed the opening-volume scan. Whether its
+// chart keeps updating depends on the live loop's downloads, so the note says only what the desk will not do.
+function watchText(d,s){const sc=obj(STATE&&STATE.scan),rmin=obj(d.rules).rvol_min,rv=d.rvol_open,at=sc.at||"09:30";
+ if(recs(sc.in_play).some(r=>r.symbol===s)||recs(d.trades).length)return"Done for today: the desk takes no new trade in this stock (one entry decision per stock a day).";
+ if(typeof rv==="number"&&typeof rmin==="number")return`Not in play after the ${at} scan (opening volume ${ratioX(rv)}, ${rv<rmin?"below the "+rmin+"x rule":"not in the top "+(sc.top_k||"?")}): the desk takes no trade in this stock today.`;
+ return`Not in play after the ${at} scan (opening volume below the rule): the desk takes no trade in this stock today.`}
+function eventText(e){const side=(e.side||"").toUpperCase();switch(e.kind){
+ case"order":return`Signal ${side} → paper order ${e.qty} @ ~${fmt(e.ref)} (stop ${fmt(e.stop)}, target ${fmt(e.target)}, risk Rs ${fmt(e.risk_rs)}). Why: ${e.why}. Opening range ${fmt(e.or_high)}/${fmt(e.or_low)}, VWAP ${fmt(e.vwap)}, volume ${fmt(e.rvol)}x normal. Daily tilt: ${e.tilt||"n/a"}. AI: ${e.ai}`;
+ case"blocked":return`Signal ${side} at ~${fmt(e.ref)} BLOCKED: ${e.why}`;case"near_miss":return`Break ${side} at ~${fmt(e.ref)} NOT TAKEN: ${e.why}`;case"vetoed":return`Signal ${side} VETOED by AI: ${e.why}`;
+ case"filled":return`Filled ${side} ${e.qty} @ ${fmt(e.px)}`;case"closed":return`Closed @ ${fmt(e.exit)} (${e.why}): net Rs ${fmt(e.net)} after Rs ${fmt(e.charges)} charges`;
+ case"breakeven":return`Stop moved to breakeven ${fmt(e.stop)}`;case"cancelled":return`Order cancelled: ${e.why}`;
+ case"in_play":return e.why?String(e.why).charAt(0).toUpperCase()+String(e.why).slice(1):"Opening-volume scan";default:return e.why||e.kind}}
+async function loadChart(){fillSymbols();const s=document.getElementById("sym").value;
+ // Only listed stocks have chart files (scan mode: today's stocks in play), so never ask for any other.
+ if(!s||!chartStocks().some(x=>x[0]===s))return;let d;
+ try{d=await (await fetch("/api/chart?s="+encodeURIComponent(s))).json()}catch(e){return}
+ const wn=document.getElementById("watchNote");wn.hidden=!(d&&d.watched===false);if(!wn.hidden)wn.textContent=watchText(d,s);
+ if(d.error){document.getElementById("why").textContent=d.error;return}CUR=d;
+ const th=d.theory||{},tilt=(th.tilt||{}).label||"n/a",b=document.getElementById("tiltBadge");b.textContent="daily tilt: "+tilt;b.className="badge "+tilt;
+ const m=th.metrics||{};document.getElementById("symMeta").textContent=` ${d.day} | price ${fmt(m.price)} | beta ${fmt(m.beta)} | momentum ${pct(m.momentum_12_1,true)} | RSI ${fmt(m.rsi14,0)} | theory gate ${d.gate?"on":"off"}`;
+ const ev=d.events||[],o=ev.filter(e=>e.kind==="order").slice(-1)[0],lv=[];if(d.or){lv.push({y:d.or[0],c:"or",t:"OR high"},{y:d.or[1],c:"or",t:"OR low"})}
+ if(o){lv.push({y:o.ref,c:"entry",t:"entry"},{y:o.stop,c:"stop",t:"stop"},{y:o.target,c:"tgt",t:"target"})}
+ const marks=ev.filter(e=>["order","filled","closed","blocked","vetoed"].includes(e.kind)).map(e=>({ts:e.ts,up:e.kind==="closed"?e.side!=="long":e.side!=="short",c:{order:"sig",filled:"fill",closed:"exit",blocked:"blk",vetoed:"blk"}[e.kind],t:(e.time||"")+" "+eventText(e)}));
+ draw(document.getElementById("cIntra"),d.intraday,{candles:true,h:320,label:"Intraday chart of "+s,lines:[{v:d.vwap||[],c:"vwap"}],levels:lv,marks,tf:tIST});
+ const dl=d.daily||[],hi52=dl.length?Math.max(...dl.slice(-252).map(x=>x[2])):null;
+ draw(document.getElementById("cDaily"),dl,{candles:true,h:280,label:"Daily chart of "+s,lines:[{v:d.sma50||[],c:"sma50"},{v:d.sma200||[],c:"sma200"}],levels:[{y:hi52,c:"hi52",t:"52-week high"}],tf:dIST});
+ const w=document.getElementById("why");w.textContent="";const r=d.rules||{},h=d.history||{};
+ w.append(el("p",`Rules: after the first ${r.or_minutes} minutes, buy a fresh close above the opening range (or short below it) on at least ${r.rvol_min}x normal opening volume, on the right side of VWAP, with the Nifty agreeing. Entries ${r.entry_window}, square-off ${r.square_off}, target ${r.target_r}x the risk.`));
+ if(d.gate)w.append(el("p",`Theory gate is ON: no longs when the daily trend/momentum tilt is bearish, no shorts when it is bullish. Today's tilt for ${short(s)}: ${tilt}.`));
+ if(d.bias)w.append(el("p",`Morning AI view: ${d.bias}${d.note?" - "+d.note:""}`));
+ w.append(el("p",h.trades?`These rules on ${short(s)} over recent sessions: ${h.trades} trades, ${h.win_rate}% wins, average Rs ${h.avg_net_rs} per trade after charges.`:`These rules found no trades on ${short(s)} in recent sessions.`));
+ // The scan has no stock of its own: its line joins this stock's decisions at the scan's time, to say why the stock is
+ // listed. It comes from the snapshot's "scan" (always there; the snapshot keeps only the last 60 events), else the event.
+ // An event stamped with the scan's own HH:MM goes after it: the scan's time is the end of the opening window, an event's
+ // time the start of its bar.
+ const ul=el("ul");const dec=ev.filter(e=>!["prepared"].includes(e.kind)),sc=obj(STATE&&STATE.scan),shownDec=dec.slice();
+ const scanEv=sc.at&&sc.enabled!==false?{kind:"in_play",time:sc.at,why:"opening-volume scan: "+scanFound(sc)}:recs(STATE&&STATE.events).filter(e=>e.kind==="in_play").slice(-1)[0];
+ if(scanEv&&!dec.some(e=>e.kind==="in_play")){const i=shownDec.findIndex(e=>typeof e.time==="string"&&typeof scanEv.time==="string"&&e.time>=scanEv.time);shownDec.splice(i<0?shownDec.length:i,0,scanEv)}
+ shownDec.forEach(e=>ul.append(el("li",`${e.time||""} ${eventText(e)}`)));
+ if(!dec.length)ul.append(el("li","No signal today: the price did not make a fresh break of the opening range with enough volume inside the entry window, so the rational decision was to do nothing."));w.append(ul);
+ const rows=(th.theories||[]);table(document.getElementById("thStock"),[["Theory",x=>{const f=el("div");f.append(el("div",x.name),el("div",x.family,"small"));return f}],["Reading",x=>x.reading,()=>"wrap"],
+  ["Says",x=>x.signal,x=>x.signal==="bullish"?"up":x.signal==="bearish"?"down":"muted"],["Evidence",x=>x.evidence]],rows)}
+// ---------- sheet 3: theory lab ----------
+async function loadTheory(){let t;try{t=await (await fetch("/api/theory")).json()}catch(e){return}if(!t||t.error)return;THEORY=t;fillSymbols();
+ // theory.json covers only the listed stocks (scan mode: not the whole scan list), so use whatever entries it has.
+ const st=Object.entries(obj(t.stocks)).filter(([,x])=>x&&typeof x==="object").map(([k,x])=>({...x,symbol:x.symbol||k,metrics:obj(x.metrics),tilt:obj(x.tilt)}));
+ const scope=document.getElementById("thScope"),scan=obj(STATE&&STATE.scan);scope.hidden=!Object.keys(scan).length||scan.enabled===false;
+ if(!scope.hidden)scope.textContent="Scan mode: the table covers only the stocks listed on sheet 2, not the whole scan list; the portfolio optimisation below uses the watchlist.";
+ table(document.getElementById("thAll"),[["Stock",x=>short(x.symbol)],["Price",x=>fmt(x.metrics.price)],["Beta",x=>fmt(x.metrics.beta)],["CAPM exp.",x=>pct(x.metrics.capm_expected)],
+  ["1y return",x=>pct(x.metrics.ann_return,true)],["Alpha",x=>pct(x.metrics.alpha,true)],["Volatility",x=>pct(x.metrics.ann_vol,false,0)],["Sharpe",x=>fmt(x.metrics.sharpe)],
+  ["Max DD",x=>pct(x.metrics.max_drawdown,false,0)],["Momentum",x=>pct(x.metrics.momentum_12_1,true),x=>x.metrics.momentum_12_1>0?"up":x.metrics.momentum_12_1<0?"down":""],
+  ["52w high",x=>pct(x.metrics.prox_52w,false,0)],["200-day",x=>x.metrics.above_sma200==null?"-":x.metrics.above_sma200?"above":"below",x=>x.metrics.above_sma200?"up":"down"],
+  ["RSI",x=>fmt(x.metrics.rsi14,0)],["VaR 95% (Rs)",x=>x.metrics.var95==null?"-":fmt(x.metrics.var95*2000,0)],["Tilt",x=>el("span",x.tilt.label||"n/a","badge "+(x.tilt.label||""))]],st);
+ const pf=t.portfolio;const tb=document.getElementById("pf"),nl=document.getElementById("pfNotes");nl.textContent="";
+ if(pf){table(tb,[["Method",x=>x.name],["Evidence",x=>x.evidence],["Whole shares for Rs "+fmt(pf.capital,0),x=>x.shares?pf.symbols.map((s,i)=>x.shares[i]?`${short(s)} ${x.shares[i]}`:null).filter(Boolean).join(", ")||"-":"no solution",()=>"wrap"],
+  ["Rs used",x=>fmt(x.cost,0)],["In-sample return",x=>pct(x.in_sample_return,true)],["In-sample vol",x=>pct(x.in_sample_vol,false,0)],["Sharpe",x=>fmt(x.in_sample_sharpe)],["Why / caveat",x=>x.note,()=>"wrap"]],pf.methods);
+  (pf.notes||[]).forEach(n=>nl.append(el("li",n)));
+  const ct=document.getElementById("corr");ct.textContent="";const hr=ct.insertRow();hr.appendChild(el("th",""));pf.symbols.forEach(s=>hr.appendChild(el("th",short(s))));
+  pf.corr.forEach((row,i)=>{const r=ct.insertRow();r.appendChild(el("th",short(pf.symbols[i])));row.forEach(v=>{const td=r.insertCell();td.textContent=v==null?"-":v.toFixed(2);
+   const a=Math.min(1,Math.abs(v||0));td.style.background=v>=0?`rgba(59,91,219,${0.08+0.5*a})`:`rgba(179,38,30,${0.08+0.5*a})`})})}
+ const seen=new Set(),gl=[];st.forEach(x=>recs(x.theories).forEach(r=>{if(!seen.has(r.name)){seen.add(r.name);gl.push(r)}}));
+ table(document.getElementById("gloss"),[["Theory",x=>x.name],["Family",x=>x.family],["Evidence",x=>x.evidence],["What it means",x=>x.note,()=>"wrap"]],gl)}
+// ---------- sheet 4: research & tests ----------
+const pp=(x,d=1)=>x==null?"-":fmt(x,d)+"%";
+const rs=x=>x==null?"-":"Rs "+fmt(x);
+const sgn=x=>x>0?"up":x<0?"down":"";
+const CMD_BT="python run_backtest.py --walk-forward --variants variants.json",CMD_SW="python run_swing.py";
+const SW_LABEL={main:"Main setting",buy_hold_niftybees:"Buy & hold NIFTYBEES"};
+function tblBox(cols,rows,rowCls){const d=el("div",null,"tbl"),t=el("table");table(t,cols,rows,rowCls);d.append(t);return d}
+function howTo(file,cmd){const p=el("p",`No ${file} yet (or it could not be read). Create it with: `);p.append(el("code",cmd));return p}
+// Metric columns shared by the intraday tables; x.m holds one variant's metrics.
+const M_COLS=[["Days",x=>x.m.n_days],["Trades",x=>x.m.n_trades],["Win %",x=>pp(x.m.win_rate)],["Net (Rs)",x=>fmt(x.m.total_net),x=>sgn(x.m.total_net)],
+ ["Profit factor",x=>fmt(x.m.profit_factor)],["Sharpe (daily)",x=>fmt(x.m.daily_sharpe)],["Deflated Sharpe",x=>fmt(x.m.deflated_sharpe,3)]];
+const M_EXTRA=[["Max DD (Rs)",x=>fmt(x.m.max_drawdown_rs)],["90% range, avg day (Rs)",x=>Array.isArray(x.m.ci90_daily_net)?`${fmt(x.m.ci90_daily_net[0])} to ${fmt(x.m.ci90_daily_net[1])}`:"-"],["t-stat",x=>fmt(x.m.t_stat)]];
+function variantCell(x,chosen){const f=el("span",x.name);if(x.name===chosen)f.append(el("span","chosen","badge pick"));return f}
+function verdict(bt,sw,swb){const out=[],wf=bt&&bt.walk_forward;
+ if(wf&&wf.decision)out.push("Decision: "+wf.decision+".");
+ if(wf){const ins=wf.in_sample||{},names=Object.keys(ins),first=ins[wf.chosen]||ins[names[0]]||{},isDays=first.n_days;
+  if(names.length&&names.every(n=>ins[n]&&ins[n].total_net<0))out.push(`Intraday: every tested variant (${names.length}) lost money on the first ${isDays} days after costs, so the desk has no proven intraday edge.`);
+  else if(wf.in_sample_best_lost_money)out.push(`Intraday: even the best eligible variant lost money on the first ${isDays} days after costs, so the desk has no proven intraday edge.`);
+  else if(wf.chosen&&ins[wf.chosen])out.push(`Intraday: the chosen variant ${wf.chosen} made ${rs(ins[wf.chosen].total_net)} on the first ${isDays} days after costs; that is the period it was picked on, so it proves nothing by itself.`);
+  const oc=(wf.out_of_sample||{}).chosen,ob=(wf.out_of_sample||{}).baseline;
+  if(oc){let s=`On the next ${oc.n_days} unseen days the chosen variant (${wf.chosen}) made ${rs(oc.total_net)} from ${oc.n_trades} trades`;
+   if(ob)s+=` (baseline ${rs(ob.total_net)} from ${ob.n_trades} trades)`;const ci=oc.ci90_daily_net;
+   if(Array.isArray(ci)&&ci[0]!=null&&ci[1]!=null)s+=ci[0]<=0&&ci[1]>=0?`; the 90% range for its average day (Rs ${fmt(ci[0])} to ${fmt(ci[1])}) includes zero, so it cannot be told apart from no edge.`:`; the 90% range for its average day is Rs ${fmt(ci[0])} to ${fmt(ci[1])}.`;else s+=".";
+   out.push(s)}
+  const pb=wf.paired_vs_baseline_oos;if(pb&&Array.isArray(pb.ci))out.push(`Chosen minus baseline on those unseen days: Rs ${fmt(pb.mean_diff)} a day (${Math.round((pb.level||0.9)*100)}% range Rs ${fmt(pb.ci[0])} to ${fmt(pb.ci[1])}, paired bootstrap).`);
+  const p=wf.pbo;if(p&&p.pbo!=null){const v=fmt(p.pbo,2),noisy=" With about 60 days this measure is noisy (pure noise can score anywhere from about 0.1 to 0.9).";out.push((p.pbo>=0.4?`Probability of backtest overfitting ${v}: choosing the best backtest was no better than chance.`:p.pbo>=0.2?`Probability of backtest overfitting ${v}: choosing the best backtest was only somewhat better than chance.`:`Probability of backtest overfitting ${v}: the in-sample ranking mostly held up on unseen days.`)+noisy)}}
+ else if(bt&&bt.metrics){const m=bt.metrics;out.push(`Intraday: a plain backtest (no walk-forward) from ${bt.first_day||"?"} to ${bt.last_day||"?"} made ${rs(m.total_net)} from ${m.n_trades} trades after costs. Without an out-of-sample check this is not evidence of an edge.`)}
+ [[sw,"Swing book"],[swb,"Swing book, broad 50-stock universe"]].forEach(([book,name])=>{
+ const res=(book&&book.results)||{};Object.keys(res).sort((a,b)=>a-b).forEach(cap=>{const rc=res[cap]||{},m=rc.main,b=rc.buy_hold_niftybees;if(!m)return;
+  let s=`${name}, Rs ${fmt(Number(cap),0)}: the main setting grew ${pp(m.cagr_pct,2)} a year (max drawdown ${pp(m.max_drawdown_pct,2)})`;
+  if(b){s+=` against ${pp(b.cagr_pct,2)} a year (max drawdown ${pp(b.max_drawdown_pct,2)}) for buy-and-hold NIFTYBEES`;
+   if(m.cagr_pct!=null&&b.cagr_pct!=null)s+=m.cagr_pct>b.cagr_pct?", beating it":m.cagr_pct<b.cagr_pct?", trailing it":", level with it"}
+  out.push(s+(m.years!=null?` over ${fmt(m.years)} years.`:"."))})});
+ return out}
+function intraday(box,bt){box.textContent="";if(!bt){box.append(howTo("backtest.json",CMD_BT));return}
+ const wf=bt.walk_forward,syms=(bt.symbols||[]).length;
+ box.append(el("p",`${bt.first_day||"?"} to ${bt.last_day||"?"}, ${syms} symbols, capital Rs ${fmt(bt.capital,0)}. All figures are after charges.`,"small"));
+ if(!wf){const p=el("p","This backtest was run without --walk-forward, so only its plain result is shown. For the in-sample / out-of-sample test run: ","small");p.append(el("code",CMD_BT));
+   box.append(p,tblBox([["Run",x=>x.name]].concat(M_COLS,M_EXTRA),bt.metrics?[{name:"Whole period",m:bt.metrics}]:[]));return}
+ const elig=new Set(wf.eligible||[]),ins=wf.in_sample||{};
+ box.append(el("p",`Split at ${wf.split_day||"?"}: variants are compared on the days before it (in-sample), and only the chosen one is judged on the days from it (out-of-sample). ${wf.n_trials!=null?wf.n_trials+" variants tried; ":""}a variant needs at least ${wf.min_trades} in-sample trades to be eligible.`,"small"));
+ box.append(el("h3","In-sample: the days used to choose"));
+ const inRows=Object.keys(ins).map(n=>({name:n,m:ins[n]||{}}));
+ box.append(tblBox([["Variant",x=>variantCell(x,wf.chosen)]].concat(M_COLS,[["Eligible",x=>elig.has(x.name)?"yes":`no (under ${wf.min_trades} trades)`]]),inRows,
+  x=>x.name===wf.chosen?"hl":elig.has(x.name)?"":"dim"));
+ const oos=wf.out_of_sample||{},oRows=[];if(oos.chosen)oRows.push({name:`Chosen: ${wf.chosen}`,m:oos.chosen});if(oos.baseline)oRows.push({name:"Baseline",m:oos.baseline});
+ box.append(el("h3","Out-of-sample: chosen vs baseline"),tblBox([["Run",x=>x.name]].concat(M_COLS,M_EXTRA),oRows,x=>x.m===oos.chosen?"hl":""));
+ const all=wf.out_of_sample_all||{};if(Object.keys(all).length){box.append(el("h3","Out-of-sample, every variant (diagnostic only)"));
+  const w=el("p",null,"warn");w.setAttribute("role","note");w.append(el("b","Warning: "),document.createTextNode("picking the best row of this table would be peeking at the answer. These days were meant to stay unseen; the honest result is the chosen variant's row above."));
+  box.append(w,tblBox([["Variant",x=>variantCell(x,wf.chosen)]].concat(M_COLS),Object.keys(all).map(n=>({name:n,m:all[n]||{}})),x=>x.name===wf.chosen?"hl":elig.has(x.name)?"":"dim"))}}
+// o (optional): tf = x-axis tick label from a time in ms, d = decimals on the y axis. Defaults suit multi-year curves.
+function lineChart(box,series,label,o){box.textContent="";o=o||{};
+ const ss=series.map(s=>({c:s.c,p:(s.pts||[]).map(q=>[Date.parse(q[0]),q[1]]).filter(q=>!isNaN(q[0])&&q[1]!=null)})).filter(s=>s.p.length>1);
+ if(!ss.length){box.append(el("p","No equity curve in the file.","small"));return}
+ const W=Math.max(320,box.clientWidth-12),H=240,L=6,R=62,T=10,B=22;let lo=Infinity,hi=-Infinity,t0=Infinity,t1=-Infinity;
+ ss.forEach(s=>s.p.forEach(q=>{lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1]);t0=Math.min(t0,q[0]);t1=Math.max(t1,q[0])}));
+ const pad=(hi-lo)*0.06||1;lo-=pad;hi+=pad;const span=(t1-t0)||1,x=t=>L+(t-t0)/span*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ const g=sv("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",height:H,role:"img","aria-label":label});
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,yy=y(v);g.append(sv("line",{x1:L,x2:W-R,y1:yy,y2:yy,class:"grid"}));const t=sv("text",{x:W-R+5,y:yy+4,class:"axis"});t.textContent=fmt(v,o.d||0);g.append(t)}
+ ss.forEach(s=>{let d="";s.p.forEach(q=>d+=(d?"L":"M")+x(q[0]).toFixed(1)+","+y(q[1]).toFixed(1));g.append(sv("path",{d,class:"ln "+s.c}))});
+ for(let k=0;k<=4;k++){const tt=t0+span*k/4,t=sv("text",{x:x(tt),y:H-6,class:"axis","text-anchor":k===0?"start":k===4?"end":"middle"});
+  t.textContent=o.tf?o.tf(tt):new Date(tt).toLocaleDateString("en-IN",{month:"short",year:"2-digit",timeZone:"Asia/Kolkata"});g.append(t)}
+ box.append(g)}
+function swing(box,sw){box.textContent="";if(!sw){box.append(howTo("swing.json",CMD_SW));return}
+ const res=sw.results||{},caps=Object.keys(res).sort((a,b)=>a-b);if(!caps.length){box.append(el("p","swing.json has no results.","small"));return}
+ caps.forEach(cap=>{const r=res[cap]||{},m=r.main,capTxt="Rs "+fmt(Number(cap),0);box.append(el("h3","Capital "+capTxt));
+  if(m){const hold=Object.entries(m.holdings_now||{}).map(([s,q])=>`${short(s)} ${q}`).join(", ")||"none";
+   box.append(el("p",`${m.start||"?"} to ${m.end||"?"} (${fmt(m.years)} years). Main setting: top ${m.top_n} stock${m.top_n===1?"":"s"}, rebalance every ${m.rebalance_days} trading days, market filter ${m.market_filter?"on":"off"}, ${m.stop_loss_pct==null?"no stop-loss":"stop-loss "+m.stop_loss_pct+"%"}, invested ${pp(m.time_invested_pct)} of the time. Holdings now: ${hold}.`,"small"))}
+  const order=Object.keys(r).sort((a,b)=>(a==="main"?0:a==="buy_hold_niftybees"?1:2)-(b==="main"?0:b==="buy_hold_niftybees"?1:2));
+  const rows=order.map(k=>({k,name:SW_LABEL[k]||k,v:r[k]||{}}));
+  box.append(tblBox([["Setting",x=>{const f=el("span",x.name);if(x.k==="main")f.append(el("span","main","badge pick"));if(x.k==="buy_hold_niftybees")f.append(el("span","benchmark","badge"));return f}],
+   ["Final (Rs)",x=>fmt(x.v.final_value)],["Total return %",x=>pp(x.v.total_return_pct,2),x=>sgn(x.v.total_return_pct)],["CAGR %",x=>pp(x.v.cagr_pct,2),x=>sgn(x.v.cagr_pct)],
+   ["Max drawdown %",x=>pp(x.v.max_drawdown_pct,2)],["Sharpe",x=>fmt(x.v.sharpe,3)],["Cost % of capital / yr",x=>pp(x.v.charges_pct_of_capital_per_year,2)],["Round trips",x=>x.v.n_round_trips]],
+   rows,x=>x.k==="main"||x.k==="buy_hold_niftybees"?"hl":""));
+  const c=el("div",null,"chart");box.append(c);
+  lineChart(c,[{pts:(r.buy_hold_niftybees||{}).equity_curve,c:"bench"},{pts:(m||{}).equity_curve,c:"main"}],`Equity curve for ${capTxt}: main setting against buy-and-hold NIFTYBEES`);
+  const lg=el("div",null,"legend"),a=el("span"),b=el("span"),ia=el("i"),ib=el("i");ia.style.background="var(--accent)";ib.style.background="var(--muted)";
+  a.append(ia,document.createTextNode("Main setting (Rs)"));b.append(ib,document.createTextNode("Buy & hold NIFTYBEES (Rs, dashed)"));lg.append(a,b);box.append(lg)})}
+async function loadResearch(){let r;try{r=await (await fetch("/api/research")).json()}catch(e){document.getElementById("rsVerdict").textContent="Could not load the research results ("+e+")";return}
+ const bt=r.backtest||null,sw=r.swing||null,swb=r.swing_broad||null,none=!bt&&!sw;document.getElementById("rsEmpty").hidden=!none;
+ ["rs-verdict","rs-intraday","rs-swing"].forEach(id=>document.getElementById(id).hidden=none);
+ const v=document.getElementById("rsVerdict");v.textContent="";const vs=verdict(bt,sw,swb);vs.forEach(s=>v.append(el("p",s)));if(!vs.length)v.append(el("p","The files hold no results to judge yet.","small"));
+ intraday(document.getElementById("rsIntra"),bt);swing(document.getElementById("rsSwing"),sw);
+ const sb=document.getElementById("rs-swing-broad");sb.hidden=!swb;if(swb)swing(document.getElementById("rsSwingBroad"),swb);
+ const ul=document.getElementById("rsCaveats");ul.textContent="";((sw&&sw.notes)||[]).forEach(n=>ul.append(el("li",String(n))));
+ const wfb=bt&&bt.walk_forward,nDays=wfb?((((wfb.in_sample||{}).baseline)||{}).n_days||0)+((((wfb.out_of_sample||{}).baseline)||{}).n_days||0):((bt&&bt.metrics)||{}).n_days;
+ ["Yahoo's 09:15 five-minute bar reports zero volume for NSE stocks, so opening-volume filters use the 09:20 and later bars.",
+  `Small samples: ${nDays?nDays+" intraday days":"a few weeks of intraday data"} and under four years of daily data; treat every number as a measurement, not a promise.`].forEach(n=>ul.append(el("li",n)))}
+// ---------- sheet 5: last week (week.json from run_week.py) ----------
+const sRs=x=>x==null?"-":(x>0?"+":"")+fmt(x);
+const sPct=x=>x==null?"-":(x>0?"+":"")+fmt(x)+"%";
+const LESSON_GROUPS=[["maintain","Keep doing"],["change","Change"],["test","Test next"]];
+const dayName=d=>`${d.weekday||""} ${d.day||""}`.trim();
+// week.json is read as-is: anything that should be a list of records but is not becomes an empty list, never an error.
+const recs=x=>(Array.isArray(x)?x:[]).filter(r=>r&&typeof r==="object");
+// Balance points: the week's starting capital at the first open, then each day's closing balance.
+function weekCurve(w){const days=recs(w.days).filter(d=>d.day),t=w.totals||{};if(!days.length)return[];
+ const start=t.capital_start!=null?t.capital_start:days[0].start_equity;
+ return[[days[0].day+"T09:15:00+05:30",start]].concat(days.map(d=>[d.day+"T15:30:00+05:30",d.end_equity]))}
+function lessons(box,ls){box.textContent="";ls=recs(ls);
+ if(!ls.length){box.append(el("p","The lessons will appear here after the week's review.","small"));return}
+ const known=new Set(LESSON_GROUPS.map(g=>g[0]));
+ LESSON_GROUPS.concat([["","Other"]]).forEach(([k,name])=>{const items=ls.filter(x=>k?x.action===k:!known.has(x.action));if(!items.length)return;
+  const ul=el("ul",null,"lessons");items.forEach(x=>{const li=el("li");li.append(el("b",x.title||"Lesson"));if(x.detail)li.append(document.createTextNode(": "+x.detail));
+   if(x.evidence)li.append(el("div","Evidence: "+x.evidence,"small"));ul.append(li)});
+  const d=el("div",null,"why");d.append(el("h3",name),ul);box.append(d)})}
+async function loadWeek(){let w=null;try{w=await (await fetch("/api/week")).json()}catch(e){w=null}
+ const ok=!!(w&&typeof w==="object"&&!Array.isArray(w));document.getElementById("wkEmpty").hidden=ok;document.getElementById("wkBody").hidden=!ok;if(!ok)return;
+ const t=w.totals||{},wk=w.week||{},days=recs(w.days),r=w.rules||{};
+ document.getElementById("wkHead").textContent=`${w.mode_label||"Trying (paper money)"} | ${wk.from||"?"} to ${wk.to||"?"}, ${wk.sessions!=null?wk.sessions:days.length} sessions | generated ${w.generated||"-"}`;
+ document.getElementById("wkRules").textContent=(w.strategy?`Strategy: ${w.strategy}. `:"")+(r.risk_per_trade!=null?`Rules: plan at most Rs ${fmt(r.risk_per_trade)} of risk per trade, stop for the day at -Rs ${fmt(r.daily_loss_limit)}, at most ${r.max_trades_per_day} trades a day, entries ${r.entry_window||"-"}, flat by ${r.square_off||"-"}.`:"");
+ const lost=t.lost_on_losers?-t.lost_on_losers:t.lost_on_losers,c=document.getElementById("wkCards");c.textContent="";
+ c.append(card("Start (Rs)",fmt(t.capital_start)),card("End (Rs)",fmt(t.capital_end),sgn(t.net)),card("Net (Rs)",`${sRs(t.net)} (${sPct(t.return_pct)})`,sgn(t.net)),
+  card("Trades (won / lost)",t.n_trades==null?"-":`${t.n_trades} (${t.wins||0} / ${t.losses||0})`),card("Win rate",pp(t.win_rate)),
+  card("Made on winners (Rs)",sRs(t.made_on_winners),sgn(t.made_on_winners)),card("Lost on losers (Rs)",sRs(lost),sgn(lost)),card("Charges (Rs)",fmt(t.charges)),
+  card("Break-even win rate",pp(t.breakeven_win_rate)),card("Worst dip from a high (Rs)",fmt(t.max_drawdown_rs)));
+ lineChart(document.getElementById("wkChart"),[{pts:weekCurve(w),c:"main"}],`Paper balance from ${wk.from||"?"} to ${wk.to||"?"}: start of the week, then each day's close`,
+  {d:1,tf:x=>new Date(x).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",timeZone:"Asia/Kolkata"})});
+ table(document.getElementById("wkDays"),[["Day",dayName],["Start (Rs)",x=>fmt(x.start_equity)],["End (Rs)",x=>fmt(x.end_equity)],["Net (Rs)",x=>sRs(x.net),x=>sgn(x.net)],
+  ["Trades",x=>x.n_trades],["Won",x=>x.wins],["Blocked",x=>x.blocked_count],["Nifty",x=>sPct(x.nifty_change_pct),x=>sgn(x.nifty_change_pct)],
+  ["Halted",x=>x.halted||(x.skipped_day?"day skipped":"no"),x=>x.halted?"down":""]],days,x=>x.halted?"bad":"");
+ const trades=days.flatMap(d=>recs(d.trades).map(x=>({...x,_d:d})));
+ table(document.getElementById("wkTrades"),[["Day",x=>dayName(x._d)],["Stock",x=>short(x.symbol)],["Side",x=>x.side],["Qty",x=>x.qty],
+  ["In",x=>`${x.entry_time||"-"} @ ${fmt(x.entry_px)}`],["Out",x=>`${x.exit_time||"-"} @ ${fmt(x.exit_px)}`],["Exit reason",x=>x.reason],
+  ["Gross (Rs)",x=>sRs(x.gross),x=>sgn(x.gross)],["Charges (Rs)",x=>fmt(x.charges)],["Net (Rs)",x=>sRs(x.net),x=>sgn(x.net)],["R",x=>fmt(x.r_multiple)]],trades);
+ table(document.getElementById("wkReasons"),[["Reason",x=>x.k],["Times",x=>x.v]],Object.entries(t.blocked_reasons&&typeof t.blocked_reasons==="object"?t.blocked_reasons:{}).map(([k,v])=>({k,v})));
+ const blocked=days.flatMap(d=>recs(d.blocked).map(x=>({...x,_d:d})));
+ table(document.getElementById("wkBlocked"),[["Day",x=>dayName(x._d)],["Time",x=>x.time],["Stock",x=>short(x.symbol)],["Side",x=>x.side],["Why",x=>x.why,()=>"wrap"]],blocked);
+ table(document.getElementById("wkChecks"),[["Rule",x=>x.rule,()=>"wrap"],["This week",x=>el("span",x.status||"-","badge "+(x.status==="broken"?"broken":x.status==="held"?"held":""))],
+  ["Detail",x=>x.detail,()=>"wrap"]],recs(w.rule_checks),x=>x.status==="broken"?"bad":"");
+ table(document.getElementById("wkWhatIf"),[["Variant",x=>{const f=el("span",x.variant);if(x.variant==="baseline")f.append(el("span","the desk's rules","badge pick"));return f}],
+  ["Week net (Rs)",x=>sRs(x.week_net),x=>sgn(x.week_net)],["Trades",x=>x.week_trades!=null?x.week_trades:x.variant==="baseline"?t.n_trades:null],
+  ["57-day net (Rs)",x=>sRs(x.net_57_days),x=>sgn(x.net_57_days)],["Last-20-day net (Rs)",x=>sRs(x.net_last_20_days),x=>sgn(x.net_last_20_days)]],
+  recs(w.what_if),x=>x.variant==="baseline"?"hl":"");
+ const sc=document.getElementById("wkScaled"),src=(recs(w.what_if)[0]||{}).context_scaled_from;sc.textContent="";
+ if(src)sc.append(el("p",`The 57-day and last-20-day columns come from a walk-forward run with Rs ${fmt(src,0)}, scaled to this account size (results grow almost in proportion because the charges are percentages).`,"small"));
+ forwardTest(document.getElementById("wkForward"),w.forward);
+ lessons(document.getElementById("wkLessons"),w.lessons)}
+// Pre-registered changes are judged only on weeks after their registration date (candidates.json, run_week.py).
+function forwardTest(box,f){box.textContent="";
+ if(!f||typeof f!=="object"){box.append(el("p","No changes are pre-registered yet (candidates.json).","small"));return}
+ box.append(el("p",(f.this_week_counted?"This week counts. ":`This week does not count: it was seen before the changes were registered on ${f.registered_on||"?"}. `)+(f.rule||""),"small"));
+ box.append(tblBox([["Rule set",x=>x.name],["Weeks counted",x=>x.weeks],["Total net (Rs)",x=>sRs(x.total_net),x=>sgn(x.total_net)],
+  ["Weeks ahead of the baseline",x=>x.weeks_ahead_of_baseline==null?"-":x.weeks_ahead_of_baseline]],recs(f.rows),x=>x.name==="baseline"?"hl":""))}
+// ---------- sheet 5, below: every past week (weeks.json from run_weeks.py) ----------
+const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+const RS_COLOURS=6;  // --rs0..--rs5 in the CSS; a seventh rule set reuses the first colour
+let WEEKS=null;
+// The file's first rule set is always the desk's current rules (the baseline the others are compared with).
+function ruleSets(w){return Object.entries(obj(w.rule_sets)).filter(([,r])=>r&&typeof r==="object"&&!Array.isArray(r))
+ .map(([name,r],i)=>({name,r,base:i===0,cls:"rs"+(i%RS_COLOURS)}))}
+// What a rule set changes from the desk's rules, e.g. "strategy.exit_mode=eod, risk.max_position_value=10000".
+function overridesText(o,pre){return Object.entries(obj(o)).map(([k,v])=>v&&typeof v==="object"&&!Array.isArray(v)?overridesText(v,pre+k+"."):
+ `${pre}${k}=${typeof v==="string"?v:JSON.stringify(v)}`).filter(Boolean).join(", ")}
+function setName(s){const f=el("div");const n=el("span",s.name);f.append(n);if(s.base)f.append(el("span","the desk's rules","badge pick"));
+ const ov=overridesText(s.r.overrides,"");if(ov)f.append(el("div","Changes: "+ov,"small"));return f}
+function weekCell(wk){wk=obj(wk);if(wk.net==null)return"-";const f=el("div");f.append(el("span",sRs(wk.net),sgn(wk.net)),el("div",wk.from?`week of ${wk.from}`:"","small"));return f}
+// One row per week (keyed by its first day), with each rule set's net for the chosen slippage pass.
+function weekRows(sets,mode){const by=new Map();
+ sets.forEach(s=>recs(obj(s.r[mode]).weekly).forEach(w=>{if(!w.from)return;const k=String(w.from);
+  if(!by.has(k))by.set(k,{from:k,to:w.to,sessions:w.sessions,net:{}});by.get(k).net[s.name]=w.net}));
+ return[...by.values()].sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0)}
+// The carried account's balance: its starting capital at the first open, then each session's close (as weekCurve does).
+function setCurve(c){c=obj(c);const pts=(Array.isArray(c.curve)?c.curve:[]).filter(p=>Array.isArray(p)&&p.length>1&&p[0]!=null&&p[1]!=null)
+ .map(p=>[String(p[0]).slice(0,10)+"T15:30:00+05:30",p[1]]);if(pts.length&&c.start!=null)pts.unshift([pts[0][0].slice(0,10)+"T09:15:00+05:30",c.start]);return pts}
+function weeksSummary(sets){
+ table(document.getElementById("wsSummary"),[["Rule set",setName,()=>"wrap"],
+  ["Total net (Rs)",x=>sRs(obj(x.r.normal).total_net),x=>sgn(obj(x.r.normal).total_net)],
+  ["Weeks up / down",x=>{const n=obj(x.r.normal);return`${n.weeks_up==null?"-":n.weeks_up} / ${n.weeks_down==null?"-":n.weeks_down}`}],
+  ["Weeks ahead of the baseline",x=>{if(x.base)return"-";const b=obj(x.r.vs_baseline);if(b.weeks_ahead==null)return"-";
+   return`${b.weeks_ahead} ahead, ${b.weeks_behind==null?"-":b.weeks_behind} behind`}],
+  ["Best week",x=>weekCell(obj(x.r.normal).best_week)],["Worst week",x=>weekCell(obj(x.r.normal).worst_week)],
+  ["Total without the best week (Rs)",x=>sRs(obj(x.r.normal).total_without_best_week),x=>sgn(obj(x.r.normal).total_without_best_week)],
+  ["One account: end (Rs)",x=>{const c=obj(obj(x.r.normal).continuous);return c.end==null?"-":`${fmt(c.end)} (${sPct(c.return_pct)})`},x=>sgn(obj(obj(x.r.normal).continuous).net)],
+  ["One account: worst dip (Rs)",x=>fmt(obj(obj(x.r.normal).continuous).max_drawdown_rs)],
+  ["Stress: total net (Rs)",x=>{const s=obj(x.r.stress),b=obj(x.r.vs_baseline_stress),f=el("div");f.append(el("span",sRs(s.total_net),sgn(s.total_net)));
+   if(!x.base&&b.weeks_ahead!=null)f.append(el("div",`${b.weeks_ahead} weeks ahead`,"small"));return f}]],
+  sets,x=>x.base?"hl":"")}
+function weeksByMode(){const w=WEEKS;if(!w)return;const sets=ruleSets(w),mode=document.getElementById("wsMode").value==="stress"?"stress":"normal";
+ const bps=mode==="stress"?w.stress_slippage_bps:w.slippage_bps,how=`${mode==="stress"?"stress":"normal"} slippage, ${bps==null?"?":bps} bps per fill`;
+ document.getElementById("wsChartTitle").textContent=`One account carried through all ${w.n_days==null?"the":w.n_days} sessions (${how})`;
+ document.getElementById("wsWeeksTitle").textContent=`Week by week: net (Rs), a fresh account each week (${how})`;
+ // The baseline is drawn last so the desk's own line sits on top.
+ const order=sets.slice(1).concat(sets.slice(0,1));
+ lineChart(document.getElementById("wsChart"),order.map(s=>({pts:setCurve(obj(s.r[mode]).continuous),c:s.cls})),
+  `One-account paper balance for every rule set from ${w.first_day||"?"} to ${w.last_day||"?"} (${how})`,
+  {tf:x=>new Date(x).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"Asia/Kolkata"})});
+ const lg=document.getElementById("wsLegend");lg.textContent="";
+ sets.forEach(s=>{const sp=el("span"),c=obj(obj(s.r[mode]).continuous);sp.append(el("i",null,"sw "+s.cls),
+  document.createTextNode(`${s.name}${s.base?" (the desk's rules)":""}${c.end!=null?": ends Rs "+fmt(c.end):""}`));lg.append(sp)});
+ const rows=weekRows(sets,mode);
+ if(rows.length){const tot={total:true,sessions:rows.reduce((a,r)=>a+(Number(r.sessions)||0),0),net:{}};
+  sets.forEach(s=>tot.net[s.name]=obj(s.r[mode]).total_net);rows.push(tot)}
+ table(document.getElementById("wsWeeks"),[["Week",x=>x.total?"Total":`${x.from} to ${x.to||"?"}`],["Sessions",x=>x.sessions]].concat(
+  sets.map(s=>[s.base?`${s.name} (desk's rules)`:s.name,x=>sRs(x.net[s.name]),x=>sgn(x.net[s.name])])),rows,x=>x.total?"hl":"")}
+async function loadWeeks(){let w=null;try{w=await (await fetch("/api/weeks")).json()}catch(e){w=null}
+ const ok=!!(w&&typeof w==="object"&&!Array.isArray(w));document.getElementById("wsEmpty").hidden=ok;document.getElementById("wsBody").hidden=!ok;
+ WEEKS=ok?w:null;if(!ok)return;
+ document.getElementById("wsHead").textContent=`${w.mode_label||"Trying (paper money)"} | ${w.first_day||"?"} to ${w.last_day||"?"}: ${w.n_weeks==null?"?":w.n_weeks} weeks, ${w.n_days==null?"?":w.n_days} sessions${w.generated?" | generated "+w.generated:""}`;
+ document.getElementById("wsHow").textContent=`Each week starts fresh with Rs ${fmt(w.capital,0)}, so the weeks can be compared; the "one account" columns and the chart carry a single account through every session. All figures are after Indian intraday charges and ${w.slippage_bps==null?"?":w.slippage_bps} bps slippage per fill; the stress pass uses ${w.stress_slippage_bps==null?"?":w.stress_slippage_bps} bps.`;
+ const note=String(w.note||"these weeks were seen before the changes were registered"),nb=document.getElementById("wsNote");nb.textContent="";
+ nb.append(el("b","A consistency check, not proof: "),document.createTextNode(note.charAt(0).toUpperCase()+note.slice(1)));
+ const sel=document.getElementById("wsMode");sel.options[0].textContent=`Normal (${w.slippage_bps==null?"?":w.slippage_bps} bps)`;
+ sel.options[1].textContent=`Stress (${w.stress_slippage_bps==null?"?":w.stress_slippage_bps} bps)`;sel.onchange=weeksByMode;
+ weeksSummary(ruleSets(w));weeksByMode()}
+// ---------- sheet 6: the after-close re-run and the next session's plan (after_hours.json). Text in via textContent only ----------
+const ahSgn=(v,d=2)=>v==null?"-":(v>0?"+":"")+fmt(v,d);
+const ahOrd=v=>{if(v==null)return"-";const n=Math.round(v),m=n%100;return n+((m>=11&&m<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"))};
+const ahRs=v=>v==null?"-":(v<0?"−":"")+"Rs "+fmt(Math.abs(v));
+function ahCard(box,k,v,note,cls){const c=el("div",null,"card");c.append(el("div",k,"k"),el("div",v,"v"+(cls?" "+cls:"")));if(note)c.append(el("div",note,"small"));box.append(c)}
+function ahTrade(t){return `${t.symbol} ${t.side} ${t.qty}: ${t.entry_time} @ ${fmt(t.entry_px)} → ${t.exit_time} @ ${fmt(t.exit_px)} (${t.reason}) ${ahRs(t.net)}`}
+function ahHeads(box,title,items){if(!items.length)return;box.append(el("h3",title));const ul=el("ul");items.forEach(h=>ul.append(el("li",`${h.title||""} (${h.source||"?"}, ${h.published_ist||""})`)));box.append(ul)}
+async function loadAfter(){let a=null;try{a=await (await fetch("/api/after_hours")).json()}catch(e){a=null}
+ const ok=!!(a&&typeof a==="object"&&!Array.isArray(a));document.getElementById("ahEmpty").hidden=ok;document.getElementById("ahBody").hidden=!ok;if(!ok)return;
+ const lv=a.live,rp=(a.replay&&typeof a.replay==="object")?a.replay:{},vr=a.volume_rule||{},mk=a.market||{},n=mk.nifty||{},vx=mk.vix||{};
+ const misses=recs(rp.near_misses),sets=recs(a.rule_sets),watch=recs(a.watch);
+ document.getElementById("ahHead").textContent=`Re-run of ${a.day||"?"} | generated ${a.generated||"-"} | next session ${a.next_session||"?"}${a.holidays_checked===false?" (exchange holidays not checked)":""}`;
+ const cards=document.getElementById("ahCards");cards.textContent="";
+ if(lv&&typeof lv==="object")ahCard(cards,"Live desk",lv.ran===false?"stood down":`${lv.trades} trades · ${ahRs(lv.net)}`,lv.note||(lv.started?`started ${lv.started}${lv.late_start?" (late start)":""}`:""),lv.net>0?"pos":lv.net<0?"neg":"");
+ else ahCard(cards,"Live desk","did not run","no live session on record");
+ ahCard(cards,"Re-run from 09:15",`${rp.trades??"-"} trades · ${ahRs(rp.net)}`,"the live rules on the whole day",rp.net>0?"pos":rp.net<0?"neg":"");
+ ahCard(cards,"Near misses",String(misses.length),"breaks the rules stopped");
+ ahCard(cards,"Nifty 50",n.chg_pct==null?"-":ahSgn(n.chg_pct)+"%",n.close==null?"":"closed "+fmt(n.close),n.chg_pct>0?"pos":n.chg_pct<0?"neg":"");
+ ahCard(cards,"India VIX",vx.close==null?"-":fmt(vx.close),vx.percentile==null?"":`${ahOrd(vx.percentile)} percentile; fear line ${ahOrd(vx.fear_line)}${vx.would_halt?": WOULD halt the desk":""}`);
+ const sm=document.getElementById("ahSummary");sm.textContent="";
+ const best=recs(a.opening).filter(o=>o.rvol!=null).sort((x,y)=>y.rvol-x.rvol)[0],scanB=obj(a.scan);
+ // Scan mode: the day's opening-volume scan decided which stocks the re-run could trade, so it comes first.
+ if(Object.keys(scanB).length&&scanB.enabled!==false)sm.append(el("p",scanText(scanB,true)));
+ if(!rp.trades)sm.append(el("p",`No trade on the re-run: ${misses.length} opening-range breaks were stopped by the filters.`+(best?` The highest opening volume was ${best.symbol} at ${fmt(best.rvol)}× (a trade needs ${misses[0]&&misses[0].rvol_min!=null?misses[0].rvol_min:1.5}×).`:"")));
+ else sm.append(el("p",`The re-run took ${rp.trades} trade(s): `+recs(rp.trade_list).map(ahTrade).join("; ")));
+ // Scan mode names what was dropped ("the 1.5x minimum (still the top 20 by opening volume)"): only the minimum went.
+ if(vr.without_trades!=null)sm.append(el("p",`Without ${vr.without?String(vr.without):"the opening-volume rule"} the day had ${vr.without_trades} trade(s), net ${ahRs(vr.without_net)}: the ${vr.without?"minimum":"rule"} ${vr.saved>=0?"saved":"cost"} ${ahRs(Math.abs(vr.saved||0))}.`));
+ // The desk before scan mode, the same rules on the watchlist alone: shown every day, traded or not, for comparison.
+ const oldDesk=sets.find(r=>r.key==="watchlist_only");
+ if(oldDesk)sm.append(el("p",`For comparison, the same rules on the watchlist alone (the desk before 17 Nov): ${oldDesk.trades} trade(s), net ${ahRs(oldDesk.net)}.`));
+ const traded=sets.filter(r=>r.trades>0);
+ document.getElementById("ahRulesNote").textContent=`${sets.length} rule sets: the live rules, the pre-registered changes, the research variants, the volume what-ifs${oldDesk?", the watchlist-only comparison":""} and the hourly versions. `+(traded.length?`${sets.length-traded.length} of them made no trade; the ones that traded are below.`:"None of them traded.");
+ table(document.getElementById("ahRules"),[["Rule set",x=>x.name],["Group",x=>x.group],["Trades",x=>x.trades],["Net",x=>ahRs(x.net),x=>x.net>0?"pos":x.net<0?"neg":""],["What happened",x=>recs(x.trade_list).map(ahTrade).join("; "),()=>"wrap"]],traded);
+ table(document.getElementById("ahMisses"),[["Time",x=>x.time],["Stock",x=>x.symbol],["Side",x=>x.side],["Opening volume",x=>x.rvol==null?"-":fmt(x.rvol)+"×"],["Why not",x=>x.why,()=>"wrap"]],misses);
+ // Opening volume as the desk measures it, highest first. On a scan day (rows marked in play) or for a long list, the 12
+ // highest plus every stock in play; the watchlist's rows (no in_play field) are shown whole.
+ const opening=recs(a.opening).sort((x,y)=>(typeof y.rvol==="number"?y.rvol:-1)-(typeof x.rvol==="number"?x.rvol:-1));
+ const nPlay=opening.filter(o=>o.in_play===true).length,openRows=nPlay||opening.length>30?opening.filter((o,i)=>i<12||o.in_play===true):opening;
+ document.getElementById("ahOpenNote").textContent="Each stock's opening volume against its own recent openings (the desk's measure)"+
+  (opening.length>openRows.length?`; showing ${openRows.length} of ${opening.length} stocks: the 12 highest${nPlay?" and every stock in play":""}`:"")+(nPlay?`; ${nPlay} in play, highlighted`:"")+".";
+ table(document.getElementById("ahOpen"),[["Stock",x=>{const f=el("span",short(String(x.symbol||"?")));if(x.in_play===true)f.append(el("span","in play","badge pick"));return f}],
+  ["Opening volume",x=>typeof x.rvol==="number"?fmt(x.rvol)+"×":"-"],["Range",x=>x.or_low==null||x.or_high==null?"-":`${fmt(x.or_low)} to ${fmt(x.or_high)}`],
+  ["Open",x=>fmt(x.open)],["Close",x=>fmt(x.close)],["Day",x=>x.day_pct==null?"-":ahSgn(x.day_pct)+"%",x=>x.day_pct>0?"pos":x.day_pct<0?"neg":""]],openRows,x=>x.in_play===true?"hl":"");
+ table(document.getElementById("ahWatch"),[["Stock",x=>x.symbol],["Close",x=>fmt(x.close)],["Change",x=>x.chg_pct==null?"-":ahSgn(x.chg_pct)+"%",x=>x.chg_pct>0?"pos":x.chg_pct<0?"neg":""],["Volume vs usual",x=>x.day_vol_x==null?"-":fmt(x.day_vol_x)+"×"],["Daily trend",x=>x.trend||"-"],["Score",x=>fmt(x.score)],["Why watch",x=>x.note,()=>"wrap"]],watch.slice(0,6));
+ const mu=document.getElementById("ahMarket");mu.textContent="";
+ if(n.close!=null)mu.append(el("li",`Nifty 50 closed at ${fmt(n.close)} (${ahSgn(n.chg_pct)}%). Daily trend ${n.trend||"-"}; ${ahSgn(n.vs_200d_pct)}% from its 200-day average; ${ahSgn(n.ret_1m_pct)}% over a month.`));
+ if(n.open!=null)mu.append(el("li",`During the day: open ${fmt(n.open)}, high ${fmt(n.high)}, low ${fmt(n.low)}.`));
+ if(vx.percentile!=null)mu.append(el("li",`India VIX ${fmt(vx.close)} is at the ${ahOrd(vx.percentile)} percentile of the past year. The fear filter (when switched on) stops the desk above the ${ahOrd(vx.fear_line)}: it ${vx.would_halt?"WOULD":"would not"} stop it next session.`));
+ document.getElementById("ahEstimate").textContent=(a.estimate&&a.estimate.text)||"No past results to estimate from.";
+ const sw=a.swing&&typeof a.swing==="object"?a.swing:null,top=sw?recs(sw.top):[];
+ document.getElementById("ahSwingNote").textContent=sw?`Paper only, waiting for your decision. ₹${fmt(a.capital,0)} buys ${sw.holdings} equal tickets, so the top ${sw.holdings} would be bought. The long test used today's large companies (flattering the past) and fell 36-57% at its worst.`:"No swing ranking in this run.";
+ table(document.getElementById("ahSwing"),[["Rank",(x)=>top.indexOf(x)+1],["Stock",x=>x.symbol],["Score",x=>fmt(x.score)],["6 months",x=>ahSgn(x.ret_6m_pct)+"%"],["12 months",x=>ahSgn(x.ret_12m_pct)+"%"]],top.slice(0,sw?Math.max(sw.holdings||0,5):0),x=>sw&&top.indexOf(x)<sw.holdings?"hl":"");
+ const hb=document.getElementById("ahHeads");hb.textContent="";const h=a.headlines||{};
+ ahHeads(hb,"Market",recs(h.market));const st=h.stocks&&typeof h.stocks==="object"?h.stocks:{};
+ // Headlines were collected for the watchlist and the day's stocks in play: show the watch list's top 6 first, then the
+ // stocks in play, then the rest, at most 10 stocks and only those with headlines.
+ const headOrder=[...watch.slice(0,6).map(w=>String(w.symbol||"")),...recs(obj(a.scan).in_play).map(r=>short(String(r.symbol||""))),...Object.keys(st)];
+ const headSeen=new Set();headOrder.forEach(k=>{if(headSeen.size>=10||headSeen.has(k)||!recs(st[k]).length)return;headSeen.add(k);ahHeads(hb,k,recs(st[k]).slice(0,3))});
+ if(!hb.childNodes.length)hb.append(el("p","No headlines in this run.","small"));
+ const eb=document.getElementById("ahErrors");eb.textContent="";const errs=(Array.isArray(a.errors)?a.errors:[]).filter(x=>typeof x==="string");
+ if(errs.length){const w=el("div",null,"warn");w.append(el("b","Steps that failed (the rest of the run went on):"));const ul=el("ul");errs.forEach(x=>ul.append(el("li",x)));w.append(ul);eb.append(w)}}
+tick();loadTheory();loadAccount();setInterval(tick,5000);setInterval(()=>{if(active==="charts")loadChart();if(active==="theory")loadTheory();if(active==="after")loadAfter()},30000);
+</script></body></html>

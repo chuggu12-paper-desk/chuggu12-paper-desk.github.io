@@ -40,6 +40,7 @@
       <li><a href="weeks.html"><span class="no">03</span> Week by week</a></li>
       <li><a href="days.html"><span class="no">04</span> Day by day</a></li>
       <li><a href="theories.html"><span class="no">05</span> Theory notes</a></li>
+      <li><a href="dashboard/" class="dash-link">Desk dashboard · all 6 sheets</a></li>
     </ol>
   </nav>
 
@@ -74,7 +75,7 @@
               </g>
               <rect class="box draw" pathLength="1" x="220" y="240" width="176" height="80" style="--d:4"/>
               <text class="t-main" x="308" y="276">DECIDE</text>
-              <text class="t-sub" x="308" y="302">NO TRADING</text>
+              <text class="t-sub" x="308" y="302">PAPER ONLY</text>
               <g class="callout" aria-hidden="true">
                 <path class="leader" d="M144.8 180V198M289.5 180V198M200 280H220"/>
                 <circle cx="144.8" cy="216" r="18"/><text x="144.8" y="216">1</text>
@@ -104,7 +105,7 @@
               <span class="num" aria-hidden="true">3</span>
               <div>
                 <h3>Decide</h3>
-                <p>To replace the desk&#x27;s rules, the chosen version had to clear three bars on the later days: a profit, a 90% range for its daily gain over the desk&#x27;s rules that stays above zero, and a deflated Sharpe ratio of at least 0.95. It cleared the first two, but its deflated Sharpe ratio was 0.55. The desk&#x27;s own rules also lost ₹1,878.65 on the choosing days, so by its decision rule the desk trades neither.</p>
+                <p>To replace the desk&#x27;s rules, the chosen version had to clear three bars on the later days: a profit, a 90% range for its daily gain over the desk&#x27;s rules that stays above zero, and a deflated Sharpe ratio of at least 0.95. It cleared the first two, but its deflated Sharpe ratio was 0.55. The desk&#x27;s own rules also lost ₹1,878.65 on the choosing days, so by its decision rule neither is cleared for real money; the desk keeps paper-trading its own rules only as the yardstick (sheets 3 and 4).</p>
               </div>
             </li>
           </ol>
@@ -116,8 +117,8 @@
       <h2 id="res-h">What the test found</h2>
       <div class="verdict dna-on-accent">
         <p class="dna-label">Decision</p>
-        <p class="verdict-line">Neither version goes live.</p>
-        <p>paper_style_15 beat the desk&#x27;s rules on the later days, but its own Sharpe ratio was not high enough to rule out luck once 15 tried versions are allowed for (deflated Sharpe 0.55, bar 0.95). The desk&#x27;s own rules also lost ₹1,878.65 on the choosing days, so by its decision rule the desk trades neither. This test ran on 16 Nov 2026, before that day&#x27;s fixes to the desk&#x27;s test engine, and has not been re-run; the decision applies the desk&#x27;s current rule to it.</p>
+        <p class="verdict-line">Neither version is cleared for real money.</p>
+        <p>paper_style_15 beat the desk&#x27;s rules on the later days, but its own Sharpe ratio was not high enough to rule out luck once 15 tried versions are allowed for (deflated Sharpe 0.55, bar 0.95). The desk&#x27;s own rules also lost ₹1,878.65 on the choosing days, so by its decision rule neither is cleared for real money; the desk keeps paper-trading its own rules only as the yardstick (sheets 3 and 4). This test ran on 16 Nov 2026, before that day&#x27;s fixes to the desk&#x27;s test engine, and has not been re-run; the decision applies the desk&#x27;s current rule to it.</p>
       </div>
       <dl class="readings">
         <div><dt>Chosen version, the 20 later days</dt><dd><span class="gain">+₹1,412.49</span><small>20 trades, 55.0% won</small></dd></div>
@@ -179,7 +180,7 @@
     <section class="notice wrap" aria-labelledby="notice-h">
       <div class="notice-box">
         <h2 id="notice-h">Not investment advice</h2>
-        <p class="measure">This is a personal research project. Every number on this page comes from a paper simulation on free market data, after estimated Indian charges. None of it is a recommendation to buy or sell anything, and past or simulated results do not predict future returns. Nothing here is advice from a SEBI-registered investment adviser or research analyst, and the desk publishes no stock picks or trade calls.</p>
+        <p class="measure">This is a personal research project. Every number on this page comes from a paper simulation on free market data, after estimated Indian charges. No real money is traded. The author is not registered with SEBI as an investment adviser or research analyst. Nothing on this site is investment advice or a recommendation to buy, sell or hold any security, including the stocks and price levels the desk's dashboard shows as its own paper record. Past or simulated results do not predict future returns.</p>
       </div>
     </section>
   </main>

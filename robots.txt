@@ -1,0 +1,3 @@
+# The desk's dashboard snapshot stays out of search results (its page also carries a noindex tag).
+User-agent: *
+Disallow: /dashboard/api/
