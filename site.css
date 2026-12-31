@@ -112,3 +112,135 @@ figcaption { color: var(--dna-muted); margin-top: var(--dna-space-3); }
 /* ---- footer */
 .site-foot { border-top: var(--dna-border) solid var(--dna-line); padding-block: var(--dna-space-5) var(--dna-space-7); font-family: var(--dna-font-mono); font-size: var(--dna-step-m1); color: var(--dna-muted); }
 .site-foot p { margin: 0; }
+
+/* ==== sheets 2 to 5 (built by the page generator) and the sheet index ==== */
+
+/* ---- sheet index: every sheet of the set, on every page */
+.sheet-index { border-bottom: var(--dna-border) solid var(--dna-line); }
+.sheet-index ol { list-style: none; margin: 0; padding: var(--dna-space-4) 0; display: flex; flex-wrap: wrap; gap: var(--dna-space-2); }
+.sheet-index a {
+  display: flex; align-items: baseline; gap: var(--dna-space-2);
+  padding: var(--dna-space-2) var(--dna-space-3);
+  border: var(--dna-border) solid var(--dna-line-strong);
+  color: var(--dna-ink); text-decoration: none;
+  font-family: var(--dna-font-mono); font-size: var(--dna-step-m1);
+}
+.sheet-index a:hover { border-color: var(--dna-accent); }
+.sheet-index .no { color: var(--dna-accent-text); }
+.sheet-index a[aria-current="page"] { background: var(--dna-accent); border-color: var(--dna-accent); color: var(--dna-on-accent); }
+.sheet-index a[aria-current="page"] .no { color: inherit; }
+
+/* ---- sub-sheet header: a shorter title, and the kicker links home */
+.sub h1 { font-size: var(--dna-step-5); }
+.kicker a { color: inherit; }
+
+/* ---- sections of a sheet */
+.part { padding-block: var(--dna-space-8); border-bottom: var(--dna-border) solid var(--dna-line); }
+.part > h3, .drawing-band h3.sub-h { text-transform: uppercase; margin: var(--dna-space-7) 0 var(--dna-space-3); }
+.part > p { margin: 0 0 var(--dna-space-4); }
+.lead-in { color: var(--dna-muted); margin: 0 0 var(--dna-space-5); }
+
+/* ---- readings: a row of measured values, like the dimensions table on a drawing */
+.readings {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  margin: 0 0 var(--dna-space-6); max-width: 60rem;
+  border-top: 2px solid var(--dna-ink); border-left: var(--dna-border) solid var(--dna-line-strong);
+}
+.readings > div { padding: var(--dna-space-3) var(--dna-space-4); border-right: var(--dna-border) solid var(--dna-line-strong); border-bottom: var(--dna-border) solid var(--dna-line-strong); }
+.readings dt { color: var(--dna-muted); font-family: var(--dna-font-mono); font-size: var(--dna-step-m1); }
+.readings dd { margin: var(--dna-space-1) 0 0; font-family: var(--dna-font-display); font-weight: var(--dna-weight-display); font-size: var(--dna-step-2); line-height: 1.1; }
+.readings dd small { display: block; margin-top: var(--dna-space-1); font-family: var(--dna-font-mono); font-weight: var(--dna-weight-body); font-size: var(--dna-step-m1); color: var(--dna-muted); }
+.readings .loss, .readings .gain { font-size: inherit; }
+
+/* ---- data tables: the drawing's schedules */
+.table-wrap.full { max-width: none; margin-bottom: var(--dna-space-6); }
+.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.data caption { text-align: left; color: var(--dna-muted); padding-bottom: var(--dna-space-3); }
+.data th, .data td { border-top: var(--dna-border) solid var(--dna-line-strong); padding: var(--dna-space-2) var(--dna-space-4) var(--dna-space-2) 0; text-align: left; vertical-align: top; }
+.data thead th { color: var(--dna-muted); font-weight: var(--dna-weight-body); border-top: 2px solid var(--dna-ink); white-space: nowrap; vertical-align: bottom; }
+.data td { font-family: var(--dna-font-mono); font-size: var(--dna-step-m1); white-space: nowrap; }
+.data .n { text-align: right; }
+.data tbody th { font-weight: var(--dna-weight-body); }
+.data tr > :last-child { padding-right: 0; }
+.data .what { display: block; max-width: 34rem; min-width: 14rem; color: var(--dna-muted); font-size: var(--dna-step-m1); }
+.data td.wrap { white-space: normal; min-width: 14rem; max-width: 34rem; font-family: var(--dna-font-body); font-size: var(--dna-step-0); }
+.data tr.hl > * { background: var(--dna-highlight); }
+.data tr.dim > * { color: var(--dna-muted); }
+.data tfoot th, .data tfoot td { border-top: 2px solid var(--dna-ink); }
+.data .loss, .data .gain { font-size: inherit; }
+.gain { color: var(--dna-accent-text); }
+.data a { color: var(--dna-accent-text); }
+
+/* ---- badges: evidence ratings, rule checks, the chosen version */
+.badge {
+  display: inline-block; margin-left: var(--dna-space-2); padding: 0 var(--dna-space-2);
+  border: var(--dna-border) solid currentColor; font-family: var(--dna-font-mono); font-size: var(--dna-step-m1);
+  font-weight: var(--dna-weight-body); line-height: 1.6; text-transform: uppercase; white-space: nowrap;
+}
+td > .badge:first-child { margin-left: 0; }
+.badge.strong, .badge.held { color: var(--dna-accent-text); }
+.badge.moderate, .badge.pick { color: var(--dna-accent-2); }
+.badge.weak, .badge.broken { color: var(--dna-accent-3); }
+
+/* ---- a caution note: the margin note a checker adds to a drawing */
+.caution { max-width: 52rem; margin: 0 0 var(--dna-space-6); padding: var(--dna-space-3) var(--dna-space-5); border-left: 4px solid var(--dna-accent-2); background: var(--dna-surface); }
+.caution p { margin: 0; }
+.caution b { color: var(--dna-accent-2); }
+
+/* ---- terms: short definitions under a table */
+.terms { display: grid; gap: var(--dna-space-3); max-width: 52rem; margin: 0 0 var(--dna-space-6); }
+.terms dt { font-family: var(--dna-font-mono); font-size: var(--dna-step-m1); color: var(--dna-accent-text); text-transform: uppercase; }
+.terms dd { margin: 0; color: var(--dna-ink); }
+.caveats { max-width: 60ch; padding-left: var(--dna-space-5); color: var(--dna-muted); }
+.caveats li + li { margin-top: var(--dna-space-2); }
+
+/* ---- chart parts inside the drawings */
+.t-axis { fill: var(--dna-muted); font-family: var(--dna-font-mono); font-size: 13px; }
+.t-axis.end { text-anchor: end; }
+.t-axis.mid { text-anchor: middle; }
+.grid { stroke: var(--dna-line); stroke-width: 1; }
+.zero { stroke: var(--dna-ink); stroke-width: 1.25; }
+.series { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.s0 { stroke: var(--dna-ink); }
+.s1 { stroke: var(--dna-accent); }
+.s2 { stroke: var(--dna-accent-2); stroke-dasharray: 9 5; }
+.s3 { stroke: var(--dna-accent-3); stroke-dasharray: 2 5; }
+.bar-up { fill: var(--dna-accent); }
+.bar-down { fill: var(--dna-accent-3); }
+.bar-moderate { fill: var(--dna-accent-2); }
+.end-dot { fill: var(--dna-ink); }
+.box-accent { fill: var(--dna-accent); stroke: var(--dna-ink); stroke-width: 2; }
+.t-main.t-on, .t-sub.t-on { fill: var(--dna-on-accent); }
+.callout.sm text { font-size: 14px; }
+.swatch { display: inline-block; vertical-align: middle; margin-right: var(--dna-space-2); }
+.notes h3 .swatch { margin-top: -0.2em; }
+
+/* ---- the drawing register on sheet 1 */
+.register { padding-bottom: var(--dna-space-8); }
+.t-sub.start { text-anchor: start; }
+.t-sub.end { text-anchor: end; }
+.data .fam { color: var(--dna-accent-text); border-top: 2px solid var(--dna-ink); padding-top: var(--dna-space-4); }
+
+/* phones: tables wrap their text instead of scrolling wherever they can */
+@media (max-width: 600px) {
+  .data th, .data td { padding-right: var(--dna-space-3); }
+  .data .what { min-width: 11rem; }
+  .data td.wrap { min-width: 10rem; }
+}
+.register .data td.wrap { min-width: 0; }
+.data th .badge { margin: var(--dna-space-1) 0 0; }
+
+/* Wide tables scroll inside their box on phones. A cyan edge marks the side that has more
+   columns (the solid page colour, attached to the content, covers each edge at its end). */
+.table-wrap[tabindex] {
+  background:
+    linear-gradient(to right, var(--dna-bg) 60%, transparent) left / 1.25rem 100% no-repeat local,
+    linear-gradient(to left, var(--dna-bg) 60%, transparent) right / 1.25rem 100% no-repeat local,
+    linear-gradient(var(--dna-accent), var(--dna-accent)) left / 3px 100% no-repeat scroll,
+    linear-gradient(var(--dna-accent), var(--dna-accent)) right / 3px 100% no-repeat scroll;
+}
+.data.fit td.wrap { min-width: 0; }
+@media (max-width: 400px) { .data th, .data td { padding-right: var(--dna-space-2); } }
+/* A wide table's caption stays inside the visible box, so it wraps on screen instead of running
+   off with the table's far columns; it also stays put while the columns scroll. */
+.table-wrap[tabindex] .data caption { position: sticky; left: 0; max-width: calc(100vw - 2 * var(--dna-space-5) - 1rem); }
